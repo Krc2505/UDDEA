@@ -4,7 +4,7 @@ Prototipo de la comunidad digital de **UDDEA** para profesionales del fútbol: d
 
 Proyecto del reto **ULab UDDEA 2026-27** (Universidad Alfonso X el Sabio), asignatura **Informática 2**.
 
-> **Estado:** versión **0.4 · Bloques 0 y 1 terminados**. Portada pública, Red y perfil con trayectoria verificada funcionando (pedir avales, avalar, nivel de confianza). Las páginas de los bloques 2 a 4 muestran qué contendrán. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
+> **Estado:** versión **0.5 · Bloques 0, 1 y 2 terminados**. Portada pública, Red, perfil con trayectoria verificada y Mesa de trabajo funcionando. Las páginas de los bloques 3 y 4 muestran qué contendrán. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -26,7 +26,7 @@ Las tres forman un ciclo: **participas → ganas confianza → te ven los clubes
 |:-:|---|:-:|
 | 0 | Base común, portada pública, Red | ✅ |
 | 1 | Perfil con trayectoria verificada | ✅ |
-| 2 | Mesa de trabajo | ⏳ |
+| 2 | Mesa de trabajo | ✅ |
 | 3 | La Temporada | ⏳ |
 | 4 | Oportunidades | ⏳ |
 | Extra | Mentoría, Formación, Encuentros | ⏳ |
@@ -79,7 +79,7 @@ Sin dependencias ni paso de compilación.
 uddea-web/
 ├── index.html                 Portada pública (propuesta de valor)
 ├── pages/
-│   ├── feed.html              Mesa de trabajo          (Bloque 2)
+│   ├── feed.html              Mesa de trabajo           ✅
 │   ├── perfil.html            Perfil verificado         ✅
 │   ├── perfiles.html          Red de profesionales      ✅
 │   ├── oportunidades.html     Oportunidades             (Bloque 4)
@@ -92,6 +92,7 @@ uddea-web/
 │   ├── layout.css             Cabecera, pie, contenedores, rejillas, responsive
 │   ├── components.css         Botones, chips, tarjetas, avatar, insignias, diálogo…
 │   ├── perfil.css             Solo para perfil.html
+│   ├── feed.css               Solo para feed.html
 │   └── portada.css            Solo para index.html
 ├── js/
 │   ├── iconos.js              Iconos SVG
@@ -99,10 +100,12 @@ uddea-web/
 │   ├── estado.js              Memoria de la demo (localStorage)
 │   ├── utilidades.js          Funciones comunes (buscar, fechas, avisos…)
 │   ├── confianza.js           Regla de confianza, avales y perfil efectivo
+│   ├── candidaturas.js        Proponerse a oportunidades (pide nivel de confianza)
 │   ├── layout.js              Pinta cabecera, pie y banner en todas las páginas
 │   └── paginas/
 │       ├── red.js             Lógica de la Red
-│       └── perfil.js          Lógica del perfil
+│       ├── perfil.js          Lógica del perfil
+│       └── feed.js            Lógica de la Mesa de trabajo
 ├── assets/images/             Logo e imagen de portada
 ├── docs/
 │   ├── DISENO_FUNCIONAL.md    Qué hace la plataforma y plan por bloques

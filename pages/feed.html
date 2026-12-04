@@ -10,13 +10,16 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/feed.css">
   <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
   <script src="../js/iconos.js" defer></script>
   <script src="../js/datos.js" defer></script>
   <script src="../js/estado.js" defer></script>
   <script src="../js/utilidades.js" defer></script>
   <script src="../js/confianza.js" defer></script>
+  <script src="../js/candidaturas.js" defer></script>
   <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/feed.js" defer></script>
 </head>
 
 <body data-raiz=".." data-pagina="feed" data-modo="app">
@@ -25,28 +28,64 @@
 
   <main id="contenido">
     <div class="contenedor">
-      <header class="cabecera-pagina">
-        <p class="cabecera-pagina__etiqueta">Bloque 2</p>
-        <h1>Mesa de trabajo</h1>
-        <p>Lo que se mueve en el fútbol profesional y te sirve para trabajar: necesidades de clubes, ofertas, análisis y preguntas del sector.</p>
-      </header>
+      <div class="app-grid">
 
-      <!-- Contenido pendiente: se construye en el Bloque 2 -->
-      <section class="proximamente" aria-labelledby="proximo-titulo">
-        <div class="proximamente__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
-        <div>
-          <p class="antetitulo">En construcción · Bloque 2</p>
-          <h2 id="proximo-titulo">Un feed para trabajar, no para pasar el rato</h2>
-          <p class="texto-secundario">Qué habrá en esta página:</p>
-          <ul>
-          <li>Cada publicación tiene un <strong>tipo</strong>: necesidad de club, oferta, análisis, pregunta, movimiento o evento.</li>
-          <li>Cada tipo tiene <strong>su propia acción</strong>: Proponerme, Me interesa, Responder, Guardar.</li>
-          <li>Sin «me gusta»: solo <strong>«Útil»</strong>, que suma reputación a quien publica.</li>
-          <li>Orden por <strong>relevancia para tu rol</strong>, no por popularidad.</li>
-          <li>A los lados: tu perfil con su nivel de confianza y tu jornada de La Temporada.</li>
-          </ul>
+        <!-- COLUMNA IZQUIERDA: mi perfil y atajos (la rellena feed.js) -->
+        <aside class="app-grid__lateral" id="lateral-izquierda" aria-label="Tu perfil"></aside>
+
+        <!-- CENTRO: la Mesa de trabajo -->
+        <div class="mesa">
+          <header class="mesa__cabecera">
+            <p class="antetitulo">Mesa de trabajo</p>
+            <h1>Lo que se mueve en tu sector</h1>
+            <p class="texto-secundario">Necesidades de clubes, ofertas, análisis y preguntas. Ordenado por lo que te sirve, no por lo más popular.</p>
+          </header>
+
+          <!-- Publicar -->
+          <form class="tarjeta publicar" id="form-publicar" novalidate>
+            <h2 class="visually-hidden">Publicar en la mesa</h2>
+            <div class="publicar__tipos" role="radiogroup" aria-label="Tipo de publicación">
+              <label><input type="radio" name="tipo" value="analisis" checked> Análisis</label>
+              <label><input type="radio" name="tipo" value="pregunta"> Pregunta</label>
+              <label><input type="radio" name="tipo" value="movimiento"> Movimiento</label>
+            </div>
+            <div class="campo">
+              <label class="visually-hidden" for="publicar-titulo">Título</label>
+              <input class="input" id="publicar-titulo" name="titulo" maxlength="120"
+                placeholder="Título: ¿qué quieres compartir o preguntar?" aria-describedby="publicar-error">
+            </div>
+            <div class="campo">
+              <label class="visually-hidden" for="publicar-texto">Detalle</label>
+              <textarea class="textarea" id="publicar-texto" name="texto" rows="2" maxlength="600"
+                placeholder="Añade el detalle (opcional)"></textarea>
+            </div>
+            <p class="publicar__error" id="publicar-error" role="alert"></p>
+            <div class="publicar__pie">
+              <span class="texto-secundario">Las necesidades y ofertas las publican los clubes verificados.</span>
+              <button class="btn" type="submit">Publicar</button>
+            </div>
+          </form>
+
+          <!-- Filtros y orden -->
+          <div class="mesa__controles">
+            <div class="chips mesa__filtros" id="filtros-tipo" role="group" aria-label="Filtrar por tipo"></div>
+            <div class="mesa__orden">
+              <label for="orden">Ordenar</label>
+              <select class="select" id="orden">
+                <option value="relevancia">Relevantes para mí</option>
+                <option value="fecha">Más recientes</option>
+                <option value="utiles">Más útiles</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="texto-secundario" id="mesa-contador" aria-live="polite"></p>
+          <div class="pila" id="lista-publicaciones"></div>
         </div>
-      </section>
+
+        <!-- COLUMNA DERECHA: temporada y oportunidades (la rellena feed.js) -->
+        <aside class="app-grid__lateral app-grid__lateral--derecha" id="lateral-derecha" aria-label="Tu temporada y oportunidades"></aside>
+      </div>
     </div>
   </main>
 
