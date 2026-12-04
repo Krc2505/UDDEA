@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/oportunidades.css">
   <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
   <script src="../js/iconos.js" defer></script>
   <script src="../js/datos.js" defer></script>
@@ -17,7 +18,9 @@
   <script src="../js/utilidades.js" defer></script>
   <script src="../js/confianza.js" defer></script>
   <script src="../js/temporada.js" defer></script>
+  <script src="../js/candidaturas.js" defer></script>
   <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/oportunidades.js" defer></script>
 </head>
 
 <body data-raiz=".." data-pagina="oportunidades" data-modo="app">
@@ -27,27 +30,48 @@
   <main id="contenido">
     <div class="contenedor">
       <header class="cabecera-pagina">
-        <p class="cabecera-pagina__etiqueta">Bloque 4</p>
-        <h1>Oportunidades</h1>
+        <p class="cabecera-pagina__etiqueta">Oportunidades</p>
+        <h1>De la confianza a la oportunidad</h1>
         <p>Necesidades reales de los clubes, ofertas y becas. Postulas con tu trayectoria verificada, sin enviar currículums.</p>
       </header>
 
-      <!-- Contenido pendiente: se construye en el Bloque 4 -->
-      <section class="proximamente" aria-labelledby="proximo-titulo">
-        <div class="proximamente__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></div>
-        <div>
-          <p class="antetitulo">En construcción · Bloque 4</p>
-          <h2 id="proximo-titulo">De la confianza a la oportunidad</h2>
-          <p class="texto-secundario">Qué habrá en esta página:</p>
-          <ul>
-          <li>Tres tipos: <strong>necesidad de club</strong> (un club busca un perfil), <strong>oferta</strong> y <strong>beca</strong>.</li>
-          <li>Filtros por rol, ciudad, categoría y tipo.</li>
-          <li>Cada oportunidad indica el <strong>nivel de confianza mínimo</strong> para postular.</li>
-          <li>Postular en un clic: el club recibe tu perfil verificado.</li>
-          <li>Seguimiento de tus candidaturas.</li>
-          </ul>
+      <!-- Resumen de mi situación (lo rellena oportunidades.js) -->
+      <section class="mi-situacion" id="mi-situacion" aria-label="Tu situación"></section>
+
+      <form class="filtros" id="form-oportunidades" role="search">
+        <div class="buscador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <label class="visually-hidden" for="buscar-oportunidad">Buscar por puesto, club o ciudad</label>
+          <input class="input" type="search" id="buscar-oportunidad" placeholder="Puesto, club o ciudad…">
         </div>
-      </section>
+        <label class="visually-hidden" for="filtro-rol-op">Filtrar por rol</label>
+        <select class="select" id="filtro-rol-op"></select>
+        <div class="chips" id="filtro-tipo-op" role="group" aria-label="Tipo de oportunidad"></div>
+        <button class="chip" type="button" id="filtro-cumplo" aria-pressed="false">Solo las que cumplo</button>
+      </form>
+
+      <div class="grid-2">
+        <div>
+          <p class="texto-secundario" id="contador-oportunidades" aria-live="polite"></p>
+          <div class="pila" id="lista-oportunidades"></div>
+        </div>
+        <aside class="pila" aria-label="Mis candidaturas">
+          <section class="tarjeta" id="mis-candidaturas"></section>
+          <section class="tarjeta tarjeta--compacta como-postular">
+            <h2 class="tarjeta__titulo">Postular sin currículum</h2>
+            <ol>
+              <li>El club publica lo que necesita y el <strong>nivel de confianza</strong> mínimo.</li>
+              <li>Si lo cumples, te propones con <strong>un clic</strong>.</li>
+              <li>El club recibe tu <strong>perfil verificado</strong>: trayectoria avalada, confianza, objetivo y actividad.</li>
+              <li>Si no lo cumples, la página te dice <strong>qué te falta</strong> y cómo conseguirlo.</li>
+            </ol>
+          </section>
+          <section class="tarjeta tarjeta--compacta para-clubes">
+            <h2 class="tarjeta__titulo">Para los clubes</h2>
+            <p class="texto-secundario">Menos candidaturas que filtrar y más fiables: solo se proponen perfiles con la confianza que el club pide.</p>
+          </section>
+        </aside>
+      </div>
     </div>
   </main>
 
