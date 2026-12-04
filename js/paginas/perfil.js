@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
       p.disponible ? `<span class="insignia">${icono("rayo")} Disponible en el mercado</span>` : "",
       p.mentor ? `<span class="insignia insignia--verificado">${icono("mentor")} Mentor/a</span>` : "",
       p.nuevo ? `<span class="chip">Nuevo profesional</span>` : "",
-    ].join("");
+    ].join("") + (esMio ? insigniasTemporadaHTML() : "");
 
     const acciones = esMio
       ? `<button class="interruptor" type="button" role="switch" aria-checked="${Boolean(p.disponible)}" data-accion="disponible">
@@ -85,6 +85,17 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="perfil-cabecera__acciones">${acciones}</div>
       </section>`;
+  }
+
+  // Nivel e insignias de La Temporada (Bloque 3), solo en mi perfil
+  function insigniasTemporadaHTML() {
+    const r = Temporada.resumen();
+    const convocado = Temporada.convocatoria().estoyDentro;
+    return [
+      `<a class="insignia" href="temporada.html">${icono("trofeo")} ${esc(r.actual.nombre)} · ${r.puntos} pts</a>`,
+      ...r.insignias.map((i) => `<span class="insignia">${icono("estrella")} ${esc(i)}</span>`),
+      convocado ? `<a class="insignia" href="temporada.html#convocatoria">${icono("estrella")} Convocado jornada ${DATOS.temporada.jornada_actual}</a>` : "",
+    ].join("");
   }
 
   /* 2. TRAYECTORIA */

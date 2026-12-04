@@ -2,7 +2,7 @@
 
 Qué hace la plataforma, para quién, con qué páginas y en qué orden se construye. Es el documento de referencia del equipo: **si una decisión cambia, se cambia aquí primero**.
 
-> Estado: **Bloques 0, 1 y 2 terminados** (base común, trayectoria verificada y Mesa de trabajo). Bloques 3 y 4 pendientes.
+> Estado: **Bloques 0 a 3 terminados** (base común, trayectoria verificada, Mesa de trabajo y La Temporada). Bloque 4 pendiente.
 
 ---
 
@@ -70,7 +70,7 @@ flowchart TD
 | Red | `pages/perfiles.html` | Directorio con buscador, filtro por rol y «solo disponibles» | 0 | ✅ |
 | Perfil | `pages/perfil.html` | Mi perfil (`perfil.html`) o el de otro (`perfil.html?id=p3`) con trayectoria verificada | 1 | ✅ |
 | Mesa de trabajo | `pages/feed.html` | Feed profesional: la pantalla de inicio de la plataforma | 2 | ✅ |
-| La Temporada | `pages/temporada.html` | Retos, nivel, Convocatoria y recursos desbloqueables | 3 | ⏳ |
+| La Temporada | `pages/temporada.html` | Retos, nivel, Convocatoria y recursos desbloqueables | 3 | ✅ |
 | Oportunidades | `pages/oportunidades.html` | Necesidades de club, ofertas y becas | 4 | ⏳ |
 | Mentoría | `pages/mentoria.html` | Mentores y emparejamiento | Extra | ⏳ |
 | Formación | `pages/formacion.html` | Formación continua y certificación | Extra | ⏳ |
@@ -93,7 +93,7 @@ Quien abre la demo entra como **Álex Navarro** (id `yo`):
 - Analista de rendimiento en **UD Puerto Azul** (Valencia, Segunda Federación).
 - Objetivo de carrera: **analista de primer equipo en Primera Federación**.
 - Trayectoria: 2 etapas. La antigua (Academia Fútbol Norte) **ya está avalada**; la actual (UD Puerto Azul) **aún no**.
-- Temporada: 120 puntos (nivel *Promesa*).
+- Temporada: 120 puntos (nivel *Promesa*): 40 de jornadas anteriores + los dos retos de pretemporada ya hechos. Racha de 3 jornadas.
 
 La historia de la demo: Álex pide un aval a su etapa actual (Bloque 1), participa en la Mesa de trabajo (Bloque 2), completa retos y entra en la Convocatoria (Bloque 3) y se propone a la necesidad de analista del CD Meseta Central (Bloque 4). Así se recorren las tres ideas en un solo hilo.
 
@@ -176,12 +176,41 @@ El **rol pesa más** que la popularidad a propósito: es una herramienta de trab
 
 **Recorrido de la demo:** Álex intenta proponerse a la necesidad de analista del CD Meseta Central → la Mesa le dice que pide confianza media y él tiene básica → va a su perfil, consigue un aval → vuelve y ya puede proponerse.
 
-### Bloque 3 · La Temporada
+### Bloque 3 · La Temporada ✅
 
-- Fases: pretemporada, jornada actual y ventana de mercado.
-- Retos adaptados al objetivo de carrera; se completan **haciendo la acción real** en la demo (pedir un aval, marcar útil, proponerse…).
-- Niveles: Cantera → Promesa → Titular → Capitán → Referente.
-- **Convocatoria** de la jornada y recursos desbloqueables (plantillas del sector).
+**Qué la diferencia de la gamificación típica (puntos e insignias):**
+
+| Idea | Cómo se ve en la demo | Por qué |
+|---|---|---|
+| **Una temporada de fútbol** | Pretemporada (una vez) → Jornada 15 (retos semanales) → Mercado de invierno (retos especiales del 2 ene al 2 feb) | Habla el idioma del sector y marca un ritmo semanal, no diario: un directivo no entra a mantener una racha cada día |
+| **Los retos se cumplen solos** | Al pedir un aval, responder, publicar o proponerse, aparece el aviso «Reto cumplido» en cualquier página | Los retos no son un juego aparte: son las acciones que de verdad mejoran el perfil |
+| **Adaptados al rol y al objetivo** | Retos marcados «Para tu rol» y un **plan de 4 pasos** hacia el objetivo de carrera | Convierte los retos en un plan de carrera |
+| **Recompensas con valor profesional** | **Convocatoria** semanal que ven los clubes · **recursos** del sector (plantillas y guías) · **insignias** visibles en el perfil | Más útil que «más alcance»: te pone delante de los clubes |
+| **Lo ganado no se pierde** | Un reto cumplido sigue cumplido aunque luego se deshaga la acción | Como un partido ganado; evita frustración |
+
+**Los retos y cuándo se cumplen:**
+
+| Fase | Reto | Se cumple cuando… | Recompensa |
+|---|---|---|---|
+| Pretemporada | Completa tu ficha | Hay resumen, 3 competencias e idiomas | 50 pts |
+| Pretemporada | Define tu objetivo de carrera | Hay objetivo | 30 pts |
+| Pretemporada | Avala tu etapa actual | La etapa actual tiene un aval (Bloque 1) | 80 pts · insignia «Trayectoria avalada» · guía de entrevista |
+| Jornada | Responde una pregunta | Respondes en la Mesa (Bloque 2) | 40 pts · plantilla de scouting |
+| Jornada | Comparte un análisis *(solo analistas y scouts)* | Publicas un análisis | 60 pts · plantilla de análisis de rival |
+| Jornada | Avala a un excompañero | Avalas a alguien (Bloque 1) | 30 pts |
+| Jornada | Marca 3 publicaciones como útiles | 3 «Útil» en la Mesa | 15 pts |
+| Mercado | Actívate como disponible | Interruptor del perfil, con el mercado abierto | 40 pts · insignia «En el mercado» |
+| Mercado | Proponte a una necesidad | Te propones a una oportunidad (Bloque 4) | 70 pts · plantilla de planificación |
+
+**Niveles:** Cantera (0) → Promesa (100) → Titular (300) → Capitán (600) → Referente (1000).
+
+**La Convocatoria** (recompensa principal): lista semanal que ven los clubes. Para entrar hay que cumplir **3 condiciones**: estar disponible en el mercado, tener confianza media o más (Bloque 1) y haber cumplido algún reto de la jornada.
+
+**Plan hacia el objetivo:** llegar a confianza media → enseñar tu trabajo → entrar en la Convocatoria → proponerte a una necesidad de tu rol.
+
+**Control de demo:** el interruptor «Simular mercado abierto» abre el mercado de invierno sin esperar a enero, para poder enseñar sus retos.
+
+**Recorrido de la demo:** Álex empieza en **Promesa (120 pts)** sin estar convocado → marca 3 útiles, responde y publica un análisis → pide el aval de su etapa actual → sube a **Titular** y gana la insignia → se activa como disponible → **entra en la Convocatoria** → simula el mercado abierto y cumple «Actívate como disponible».
 
 ### Bloque 4 · Oportunidades
 

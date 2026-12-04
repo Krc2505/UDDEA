@@ -342,23 +342,12 @@ document.addEventListener("DOMContentLoaded", () => {
       </nav>`;
   }
 
-  // Nivel de La Temporada a partir de los puntos (el Bloque 3 lo amplía)
-  function nivelTemporada(puntos) {
-    const niveles = DATOS.temporada.niveles;
-    let actual = niveles[0];
-    niveles.forEach((n) => { if (puntos >= n.minimo) actual = n; });
-    const siguiente = niveles[niveles.indexOf(actual) + 1];
-    const progreso = siguiente ? Math.round(((puntos - actual.minimo) / (siguiente.minimo - actual.minimo)) * 100) : 100;
-    return { actual, siguiente, progreso };
-  }
-
   function pintarDerecha() {
     const yo = Confianza.perfil("yo");
-    const estado = Estado.leer();
     const t = DATOS.temporada;
-    const { actual, siguiente, progreso } = nivelTemporada(estado.puntos);
-    const reto = t.retos.find((r) =>
-      r.fase === "jornada" && !estado.retos_completados.includes(r.id) && (!r.roles || r.roles.includes(yo.rol)));
+    const temporada = Temporada.resumen();
+    const { actual, siguiente, progreso } = temporada;
+    const reto = Temporada.retos().find((r) => r.fase === "jornada" && !r.completado);
 
     const paraMi = DATOS.oportunidades.filter((op) => op.rol === yo.rol).slice(0, 3);
     const avalables = DATOS.profesionales
@@ -371,13 +360,14 @@ document.addEventListener("DOMContentLoaded", () => {
       <section class="tarjeta tarjeta--temporada mini-temporada">
         <p class="antetitulo">${esc(t.nombre)} · Jornada ${t.jornada_actual}</p>
         <h2>${icono("trofeo")} ${esc(actual.nombre)}</h2>
-        <p>${estado.puntos} puntos${siguiente ? ` · ${siguiente.minimo - estado.puntos} para ${esc(siguiente.nombre)}` : ""}</p>
+        <p>${temporada.puntos} puntos${siguiente ? ` · ${temporada.faltan} para ${esc(siguiente.nombre)}` : ""} · racha de ${temporada.racha}</p>
         <div class="progreso progreso--temporada"><div class="progreso__relleno" style="width: ${progreso}%"></div></div>
         ${reto ? `
           <div class="mini-temporada__reto">
             <p class="antetitulo">Reto de la jornada</p>
             <p><strong>${esc(reto.titulo)}</strong> · +${reto.puntos} pts</p>
-          </div>` : ""}
+          </div>` : `<p>${icono("checkCirculo")} Jornada completada</p>`}
+        ${Temporada.convocatoria().estoyDentro ? `<span class="insignia">${icono("estrella")} Convocado esta jornada</span>` : ""}
         <a class="btn btn--temporada btn--pequeno" href="temporada.html">Ver La Temporada</a>
       </section>
 

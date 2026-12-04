@@ -8,7 +8,7 @@
 
    Uso:
      const estado = Estado.leer();          // leer todo
-     Estado.actualizar((e) => { e.puntos += 40; });  // cambiar
+     Estado.actualizar((e) => { e.guardados.push("pub3"); });  // cambiar
      Estado.reiniciar();                    // volver al inicio
 
    Cada vez que cambia, se lanza el evento "estado:cambio"
@@ -17,7 +17,7 @@
    ========================================================== */
 
 const Estado = (() => {
-  const CLAVE = "uddea-demo-v1";
+  const CLAVE = "uddea-demo-v2"; // v2: cambia el formato de La Temporada
 
   // Estado inicial de la demo: cómo empieza el usuario "yo"
   const INICIAL = {
@@ -30,9 +30,8 @@ const Estado = (() => {
     publicaciones_nuevas: [], // publicaciones creadas por el usuario (Bloque 2)
     guardados: [],            // publicaciones guardadas (Bloque 2)
     inscripciones: [],        // eventos a los que se ha apuntado (Bloque 2)
-    puntos: 120,              // puntos de la Temporada (Bloque 3)
-    retos_completados: ["r2"],// ids de retos ya cumplidos (Bloque 3)
-    recursos: [],             // recursos desbloqueados (Bloque 3)
+    retos_completados: ["r1", "r2"], // retos ya cumplidos y anunciados (Bloque 3)
+    mercado_simulado: false,  // demo: abrir el mercado antes de tiempo (Bloque 3)
     candidaturas: [],         // oportunidades a las que se ha postulado (Bloque 4)
   };
 
