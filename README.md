@@ -1,166 +1,146 @@
+# UDDEA · La red de confianza del fútbol profesional
 
-# UDDEA · Comunidad digital del fútbol profesional
+Prototipo de la comunidad digital de **UDDEA** para profesionales del fútbol: directores deportivos, scouts y analistas, entrenadores y coordinadores, y nuevos profesionales.
 
-Página web de **UDDEA**, una comunidad digital pensada para reunir a los profesionales del fútbol (dirección deportiva, secretaría técnica, análisis, jugadores, clubes y partners): algo así como *el LinkedIn del sector deportivo*.
+Proyecto del reto **ULab UDDEA 2026-27** (Universidad Alfonso X el Sabio), asignatura **Informática 2**.
 
-Proyecto grupal de la asignatura **Informática 2**, desarrollado para la empresa UDDEA.
+> **Estado:** versión **0.3 · Bloque 0 terminado**. Base común lista (diseño, datos, cabecera y pie compartidos), portada pública y Red funcionando. Las páginas de los bloques 1 a 4 muestran qué contendrán. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
 
-> **Estado:** versión **0.2 en desarrollo**. La estructura HTML está completa, los estilos base están aplicados y hay un primer comportamiento en JavaScript (buscador en vivo). Los contenidos de las páginas internas y varios bloques de la home están todavía por diseñar. Detalle en [`CHANGELOG.md`](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/CHANGELOG.md).
+---
 
+## La propuesta en 30 segundos
 
-## Contenido
+| Idea | Qué aporta |
+|---|---|
+| **Trayectoria verificada** | Cada etapa de una carrera la avala quien estuvo allí y la confirma el club. |
+| **Mesa de trabajo** | Un feed solo con lo que sirve para trabajar: necesidades de clubes, ofertas, análisis y preguntas. |
+| **La Temporada** | Retos organizados como una temporada de fútbol que convierten la constancia en visibilidad ante los clubes. |
 
-- [Estado actual](#estado-actual)
+Las tres forman un ciclo: **participas → ganas confianza → te ven los clubes → llegan oportunidades**. Todo el detalle está en [`docs/DISENO_FUNCIONAL.md`](docs/DISENO_FUNCIONAL.md).
 
-- [Tecnologías](#tecnologías)
+---
 
-- [Estructura del repositorio](#estructura-del-repositorio)
+## Estado por bloques
 
-- [Cómo ejecutarlo en local](#cómo-ejecutarlo-en-local)
-
-- [Mapa de la home](#mapa-de-la-home)
-
-- [Paleta y tipografía](#paleta-y-tipografía)
-
-- [Documentación](#documentación)
-
-- [Equipo y contacto](#equipo-y-contacto)
-
-
-## Estado actual
-
-| Elemento | HTML | CSS | JS |
-| - | :-: | :-: | :-: |
-| **Home** (`index.html`) | ✅ completo | 🟡 parcial | ✅ carga dinámica y buscador |
-| **Perfiles, Empleo, Foro, Mentoría, Certificación, Encuentros, Mi cuenta** (`pages/`) | ✅ esqueleto | 🟡 solo cabecera, pie y aviso "en construcción" | ⏳ |
-| **Datos** (`data/datos.json`) | — | — | ✅ conectado al JS |
-
+| Bloque | Qué incluye | Estado |
+|:-:|---|:-:|
+| 0 | Base común, portada pública, Red | ✅ |
+| 1 | Perfil con trayectoria verificada | ⏳ |
+| 2 | Mesa de trabajo | ⏳ |
+| 3 | La Temporada | ⏳ |
+| 4 | Oportunidades | ⏳ |
+| Extra | Mentoría, Formación, Encuentros | ⏳ |
 
 ✅ hecho · 🟡 en progreso · ⏳ pendiente
 
+---
+
+## Cómo verlo
+
+**Opción 1: doble clic** en `index.html`. Todo funciona así, también los datos (no se usa `fetch`).
+
+**Opción 2: servidor local** (opcional):
+
+```bash
+cd uddea-web
+python -m http.server 8000
+```
+
+y abre `http://localhost:8000`.
+
+**Opción 3: en internet con GitHub Pages**, para compartir un enlace con UDDEA o la profesora:
+
+1. En GitHub: **Settings** → **Pages**.
+2. En *Build and deployment*, **Source**: *Deploy from a branch*.
+3. **Branch**: `main` y carpeta `/ (root)` → **Save**.
+4. En uno o dos minutos aparece la dirección de la web en esa misma pantalla.
+
+> Con una cuenta gratuita de GitHub, Pages solo funciona si el repositorio es **público**. Si es privado, hay que hacerlo público o usar una cuenta con plan de pago (por ejemplo, la que da el pack de estudiante, si lo tenéis activado).
+
+> La demo recuerda lo que haces (avales, retos…) en tu navegador. El botón **Reiniciar demo** de la barra superior lo borra todo y la deja como al principio.
+
+---
 
 ## Tecnologías
 
 - **HTML5** semántico y accesible.
-
-- **CSS3** con variables (`:root`), Flexbox y Grid. Sin frameworks.
-
-- **JavaScript** puro (*vanilla*), cargado con `defer`.
-
+- **CSS3** con variables, Flexbox y Grid. Sin frameworks.
+- **JavaScript** puro, cargado con `defer`.
+- **localStorage** para la memoria de la demo.
 - **Git y GitHub** para el trabajo en equipo.
 
-No hay paso de compilación ni dependencias: basta con abrir los archivos en el navegador.
+Sin dependencias ni paso de compilación.
 
+---
 
 ## Estructura del repositorio
 
 ```
-uddea-web/  
-├── index.html                 Home  
-├── pages/                     Una página HTML por apartado  
-│   ├── perfiles.html  
-│   ├── empleo.html  
-│   ├── foro.html  
-│   ├── mentoria.html  
-│   ├── certificacion.html  
-│   ├── encuentros.html  
-│   └── mi-cuenta.html  
-├── css/  
-│   ├── base.css               Variables, reset, tipografía, logo  
-│   ├── layout.css             Cabecera, hero, rejillas, pie, responsive  
-│   └── components.css         Botones, chips, tarjetas de perfil, buscador  
-├── js/  
-│   └── main.js                Buscador en vivo  
-├── data/  
-│   └── datos.json             Datos de ejemplo (perfiles)  
-├── assets/  
-│   ├── images/                Logo y otras imágenes  
-│   └── icons/  
-├── docs/  
-│   ├── ARQUITECTURA.md        Cómo está construida la web  
-│   └── GUIA\_GIT.md            Guía de Git y GitHub para el equipo  
-├── CONTRIBUTING.md            Cómo colaborar (ramas, commits, revisión)  
-├── CHANGELOG.md               Historial de versiones  
-├── .gitignore  
+uddea-web/
+├── index.html                 Portada pública (propuesta de valor)
+├── pages/
+│   ├── feed.html              Mesa de trabajo          (Bloque 2)
+│   ├── perfil.html            Perfil verificado         (Bloque 1)
+│   ├── perfiles.html          Red de profesionales      ✅
+│   ├── oportunidades.html     Oportunidades             (Bloque 4)
+│   ├── temporada.html         La Temporada              (Bloque 3)
+│   ├── mentoria.html          Extra
+│   ├── formacion.html         Extra
+│   └── encuentros.html        Extra
+├── css/
+│   ├── base.css               Variables (colores, espacios…), reset, globales
+│   ├── layout.css             Cabecera, pie, contenedores, rejillas, responsive
+│   ├── components.css         Botones, chips, tarjetas, avatar, insignias…
+│   └── portada.css            Solo para index.html
+├── js/
+│   ├── iconos.js              Iconos SVG
+│   ├── datos.js               Datos de ejemplo de todo el prototipo
+│   ├── estado.js              Memoria de la demo (localStorage)
+│   ├── utilidades.js          Funciones comunes (buscar, fechas, avisos…)
+│   ├── layout.js              Pinta cabecera, pie y banner en todas las páginas
+│   └── paginas/
+│       └── red.js             Lógica de la Red
+├── assets/images/             Logo e imagen de portada
+├── docs/
+│   ├── DISENO_FUNCIONAL.md    Qué hace la plataforma y plan por bloques
+│   ├── ARQUITECTURA.md        Cómo está construida
+│   └── GUIA_GIT.md            Guía de Git y GitHub
+├── CONTRIBUTING.md            Cómo colaborar
+├── CHANGELOG.md               Historial de versiones
 └── README.md
 ```
 
+---
 
-## Cómo ejecutarlo en local
+## Paleta
 
-**Opción 1: abrir el archivo.** Doble clic en `index.html`. Vale para ver la estructura y los estilos.
-
-**Opción 2: servidor local (recomendada).** Necesaria cuando se use `fetch` para cargar `data/datos.json`, porque los navegadores suelen bloquear esas peticiones si la página se abre como archivo (`file://`).
-
-```
-cd uddea-web  
-python -m http.server 8000
-```
-
-Después, abre `http://localhost:8000` en el navegador. Para parar el servidor, `Ctrl + C`.
-
-
-## Mapa de la home
-
-Los comentarios de `index.html` usan esta numeración, que coincide con el modelo visual del proyecto.
-
-| Nº | Zona | Clase principal | Estilos |
-| :-: | - | - | :-: |
-| 1 | Cabecera y navegación | `.site-header` | ✅ |
-| 2 | Portada y buscador | `.hero` | ✅ |
-| 3 | Reto de la semana | `.reto` | ⏳ |
-| 4 | Perfiles verificados | `.perfiles` · `.perfil-card` | ✅ |
-| 5 | Bolsa de empleo | `.empleo` · `.lista` | ⏳ |
-| 6 | Foro temático | `.foro` · `.lista` | ⏳ |
-| 7 | Mentoría, certificación y encuentros | `.mas` · `.mas\_\_item` | 🟡 rejilla sí, tarjeta no |
-| 8 | Pie de página | `.site-footer` | 🟡 |
-
-
-```
-flowchart TD  
-  Inicio --\> Perfiles & Empleo & Foro & Mentoría & Certificación & Encuentros & MiCuenta\["Mi cuenta"\]
-```
-
-
-## Paleta y tipografía
-
-Definidas como variables en `css/base.css`. **Siempre se usan las variables, no el código del color.**
+Definida en `css/base.css`. **Cada idea tiene su color**, y se usa siempre la variable:
 
 | Variable | Valor | Uso |
-| - | - | - |
-| `--color-primario` | `\#125B65` | Títulos, texto del logo, degradado del hero |
-| `--color-secundario` | `\#57897E` | Enlaces, botones, degradado del hero |
-| `--color-acento` | `\#0C4249` | Hover de elementos oscuros |
-| `--color-alerta` | `\#F2A93B` | Avisos e insignias (ámbar) |
-| `--color-fondo` | `\#F9FAFB` | Fondo de la página |
-| `--color-superficie` | `\#FFFFFF` | Tarjetas |
-| `--color-texto` | `\#1F2937` | Texto principal |
-| `--color-texto-claro` | `\#6B7280` | Texto secundario |
+|---|---|---|
+| `--marca-700` | `#125B65` | Color principal (logo de UDDEA) |
+| `--marca-300` | `#81BCC0` | Curva clara del logo, detalles |
+| `--verificado` | `#1E7A4F` | Trayectoria verificada, avales |
+| `--temporada` | `#F2A93B` | La Temporada, retos, botones destacados |
+| `--temporada-texto` | `#8A5A00` | Texto en tonos de temporada (legible) |
 
+Tabla completa y significado de cada color en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
-**Tipografía:** pila del sistema (`system-ui`, `Segoe UI`, `Roboto`…), sin fuentes externas.
-
-> Los colores se extrajeron del **logo prototipo** (`assets/images/`). Hay que confirmarlos con UDDEA cuando facilite su identidad visual definitiva.
-
+---
 
 ## Documentación
 
 | Documento | Para qué sirve |
-| - | - |
-| [`docs/ARQUITECTURA.md`](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/docs/ARQUITECTURA.md) | Cómo está construida la web: HTML, CSS, JS, datos y pendientes técnicos |
-| [`CONTRIBUTING.md`](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/CONTRIBUTING.md) | Flujo de trabajo del equipo, convenciones y revisión |
-| [`docs/GUIA\_GIT.md`](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/docs/GUIA_GIT.md) | Guía de Git y GitHub paso a paso |
-| [`CHANGELOG.md`](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/CHANGELOG.md) | Qué cambió en cada versión |
+|---|---|
+| [`docs/DISENO_FUNCIONAL.md`](docs/DISENO_FUNCIONAL.md) | Reto, propuesta de valor, mapa de páginas y plan por bloques |
+| [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Cómo está construida la web y dónde tocar cada cosa |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Ramas, commits, convenciones y revisión |
+| [`docs/GUIA_GIT.md`](docs/GUIA_GIT.md) | Guía de Git y GitHub paso a paso |
+| [`CHANGELOG.md`](CHANGELOG.md) | Qué cambió en cada versión |
 
-
+---
 
 ## Equipo y contacto
 
-- **Equipo de desarrollo:** \[nombres de los integrantes\]
-
+- **Equipo:** [nombres de los integrantes]
 - **Empresa:** UDDEA · [info@uddea.es](mailto:info@uddea.es)
-
-
-
-
-

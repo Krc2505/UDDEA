@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil · UDDEA</title>
+  <meta name="description" content="Perfil profesional con trayectoria verificada por avales de compañeros y confirmación de clubes.">
+  <link rel="icon" type="image/png" href="../assets/images/logo_s.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+</head>
+
+<body data-raiz=".." data-pagina="perfil" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <header class="cabecera-pagina">
+        <p class="cabecera-pagina__etiqueta">Bloque 1</p>
+        <h1>Trayectoria verificada</h1>
+        <p>Cada etapa de una carrera la confirman quienes estuvieron allí. Así un club sabe en quién puede confiar.</p>
+      </header>
+
+      <!-- Contenido pendiente: se construye en el Bloque 1 -->
+      <section class="proximamente" aria-labelledby="proximo-titulo">
+        <div class="proximamente__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <div>
+          <p class="antetitulo">En construcción · Bloque 1</p>
+          <h2 id="proximo-titulo">El perfil en el que un club puede confiar</h2>
+          <p class="texto-secundario">Qué habrá en esta página:</p>
+          <ul>
+          <li>Ficha profesional: rol, club, objetivo de carrera, competencias e idiomas.</li>
+          <li>Trayectoria por <strong>etapas</strong> (club, cargo y temporadas).</li>
+          <li>Cada etapa la <strong>avalan</strong> compañeros que coincidieron en ese club y, si el club está verificado, la <strong>confirma el club</strong>.</li>
+          <li><strong>Nivel de confianza transparente</strong>: se ve de dónde sale, no es un número opaco.</li>
+          <li>Pedir un aval y avalar a otros desde el propio perfil.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-layout="pie"></div>
+</body>
+
+</html>

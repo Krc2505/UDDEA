@@ -72,18 +72,24 @@ En español, en presente y explicando **qué hace** el cambio. Un commit = una i
 - Etiquetas semánticas (`header`, `main`, `section`, `article`, `nav`, `footer`) y un solo `h1` por página.
 - Cada `section` con `aria-labelledby` apuntando al id de su título.
 - Imágenes siempre con `alt`.
-- **La cabecera y el pie se repiten en las 8 páginas:** si cambias uno, cámbialo en todas. En las páginas de `pages/`, el enlace de la sección actual lleva `aria-current="page"`.
+- **La cabecera y el pie no se escriben en el HTML:** cada página pone `<div data-layout="cabecera"></div>` y `<div data-layout="pie"></div>`, y los rellena `js/layout.js`. Para cambiar el menú, se toca solo ese archivo.
+- Cada `<body>` lleva `data-raiz`, `data-pagina` y `data-modo` (ver `docs/ARQUITECTURA.md`).
+- Para crear una página nueva, copia una existente de `pages/` y cambia el título, `data-pagina` y el contenido.
 - Rutas relativas: `css/...` desde `index.html` y `../css/...` desde `pages/`.
 
 ### CSS
 - **Colores y fuentes siempre con variables** de `base.css` (`var(--color-primario)`), no con códigos sueltos.
 - Cada archivo tiene su papel: `base.css` (variables, reset, tipografía), `layout.css` (estructura y rejillas) y `components.css` (piezas reutilizables).
 - Nombres de clases en **español, minúsculas, sin tildes**, con convención tipo BEM: `bloque__elemento` (`perfil-card__avatar`, `reto__etiqueta`).
-- Diseño **móvil primero** siempre que se pueda; el punto de corte actual es `800px`.
+- Probar siempre en móvil. Puntos de corte: `1100px`, `900px` y `520px`.
 - Comentario de sección con el estilo que ya usan los archivos.
 
 ### JavaScript
 - Todo dentro de `DOMContentLoaded`.
+- Cada página con lógica tiene su archivo en `js/paginas/`.
+- Los datos se leen de `DATOS` (`js/datos.js`) y lo que hace el usuario se guarda con `Estado` (`js/estado.js`).
+- **Siempre `esc(texto)`** al meter datos o texto del usuario dentro de HTML.
+- No cambiar el orden de los `<script>` del `<head>`: cada uno usa lo que define el anterior.
 - Seleccionar elementos con `getElementById` o `querySelector` y **comprobar que existen** antes de usarlos (las páginas no comparten los mismos elementos).
 - Nombres de variables y funciones en español y `camelCase` (`limpiarTexto`, `tarjetasPerfil`).
 - Comentar el **porqué**, no lo obvio.
@@ -91,7 +97,7 @@ En español, en presente y explicando **qué hace** el cambio. Un commit = una i
 ### Archivos y carpetas
 - Nombres **sin espacios, sin tildes ni paréntesis**, en minúsculas y con guiones: `logo-uddea.png`.
 
-> **Pendiente de unificar:** `base.css` usa 2 espacios de indentación y `layout.css` y `components.css` usan 3. A partir de ahora, 2 espacios.
+> Todo el CSS y el JS usan **2 espacios** de indentación.
 
 ---
 
@@ -101,7 +107,7 @@ En español, en presente y explicando **qué hace** el cambio. Un commit = una i
 - [ ] Probé en ancho de móvil (herramientas del navegador, `F12`).
 - [ ] No hay errores en la consola del navegador.
 - [ ] Los enlaces y rutas de imágenes funcionan, también desde `pages/`.
-- [ ] Si toqué la cabecera o el pie, lo cambié en las 8 páginas.
+- [ ] Probé con «Reiniciar demo» que todo funciona desde el estado inicial.
 - [ ] El HTML pasa el [validador del W3C](https://validator.w3.org/).
 - [ ] Actualicé la documentación y el [`CHANGELOG.md`](CHANGELOG.md) si el cambio lo requiere.
 - [ ] La rama sale de un `main` actualizado.
