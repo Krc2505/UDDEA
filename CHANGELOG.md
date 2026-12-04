@@ -5,10 +5,24 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). C
 ## [Sin publicar]
 
 ### Pendiente
-- Bloque 1: perfil con trayectoria verificada y nivel de confianza.
 - Bloque 2: Mesa de trabajo.
 - Bloque 3: La Temporada.
 - Bloque 4: Oportunidades.
+
+## [0.4.0] · Bloque 1: trayectoria verificada
+
+### Añadido
+- Regla de confianza: etapas, avales solo de quien coincidió en el club, confirmación del club, 3 puntos por etapa y 4 niveles (ver `docs/DISENO_FUNCIONAL.md`).
+- `js/confianza.js`: cálculo de la confianza, perfil efectivo (datos + acciones del usuario), candidatos para avalar y acciones de la demo.
+- Página de perfil (`perfil.html`, `js/paginas/perfil.js`, `css/perfil.css`): cabecera con objetivo e insignias, trayectoria en línea de tiempo, panel de confianza con desglose y siguiente paso, explicación del cálculo.
+- Pedir aval (ventana con las personas que coincidieron), pedir confirmación al club y avalar a otras personas. En la demo, las solicitudes se aceptan solas a los pocos segundos.
+- Interruptor «Disponible en el mercado».
+- Componentes nuevos: insignia de nivel de confianza, puntos de etapa, interruptor y ventana modal (`<dialog>`).
+
+### Cambiado
+- La Red muestra el nivel de confianza de cada perfil.
+- Datos de ejemplo revisados para que todos los avales cumplan la regla de coincidencia.
+- La portada enlaza al perfil verificado de ejemplo.
 
 ## [0.3.0] · Bloque 0: base común
 

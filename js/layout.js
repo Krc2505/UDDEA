@@ -44,6 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
   pintarLayout();
   iniciarMenuMovil();
   iniciarBannerDemo();
+  // Si quedaron solicitudes de aval pendientes, se responden ahora (demo)
+  if (typeof Confianza !== "undefined") Confianza.procesarPendientes();
 });
 
 function pintarLayout() {

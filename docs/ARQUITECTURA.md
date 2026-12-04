@@ -43,6 +43,7 @@ Todas las páginas de `pages/` tienen esta forma:
   <script src="../js/datos.js" defer></script>
   <script src="../js/estado.js" defer></script>
   <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
   <script src="../js/layout.js" defer></script>
   <script src="../js/paginas/LA-PAGINA.js" defer></script>   <!-- si tiene lógica -->
 </head>
@@ -84,6 +85,7 @@ Con `defer`, los scripts se ejecutan **en el orden en que aparecen** y cuando el
 | `layout.css` | Banner, cabecera, menú móvil, contenedores, rejillas, pie, responsive | Todas |
 | `components.css` | Botones, chips, etiquetas, tarjetas, avatar, sello, insignias, progreso, formularios, tarjeta de perfil, «en construcción», avisos, estado vacío | Todas |
 | `portada.css` | Secciones de la portada pública | Solo `index.html` |
+| `perfil.css` | Cabecera de perfil, línea de tiempo, panel de confianza | Solo `perfil.html` |
 
 ### Colores: cada idea tiene el suyo
 
@@ -131,7 +133,9 @@ Puntos de corte: **1100 px** (la columna derecha de `.app-grid` baja), **900 px*
 | `datos.js` | `DATOS` (clubes, profesionales, publicaciones, oportunidades, temporada…) | Todos |
 | `estado.js` | `Estado.leer()`, `Estado.actualizar(fn)`, `Estado.reiniciar()` | Páginas con acciones |
 | `utilidades.js` | `limpiarTexto`, `esc`, `iniciales`, `buscarProfesional`, `buscarClub`, `fechaRelativa`, `ruta`, `parametro`, `avatarHTML`, `escudoHTML`, `avisar` | Todos |
-| `layout.js` | Pinta banner, cabecera y pie; menú móvil; botón «Reiniciar demo» | Todas las páginas |
+| `confianza.js` | `Confianza.perfil(id)`, `Confianza.calcular(p)`, `Confianza.candidatos`, `Confianza.pedirAval`, `Confianza.avalar`… e `insigniaConfianza(resultado)` | Red, perfil y siguientes bloques |
+| `layout.js` | Pinta banner, cabecera y pie; menú móvil; botón «Reiniciar demo»; responde avales pendientes | Todas las páginas |
+| `paginas/perfil.js` | Perfil: cabecera, trayectoria, panel de confianza, ventana de pedir aval | `perfil.html` |
 | `paginas/red.js` | Buscador, filtro por rol y «solo disponibles» de la Red | `perfiles.html` |
 
 ### Reglas
@@ -140,6 +144,18 @@ Puntos de corte: **1100 px** (la columna derecha de `.app-grid` baja), **900 px*
 2. **Comprobar que los elementos existen** antes de usarlos (`if (!lista) return;`).
 3. Cada página con lógica tiene **su propio archivo** en `js/paginas/`.
 4. Todo empieza dentro de `document.addEventListener("DOMContentLoaded", ...)`.
+
+### Trayectoria verificada (`confianza.js`)
+
+La regla completa está en [`DISENO_FUNCIONAL.md`](DISENO_FUNCIONAL.md#bloque-1--trayectoria-verificada-). En código:
+
+```js
+const p = Confianza.perfil("p3");    // datos + lo que hizo el usuario (avales, disponible…)
+const c = Confianza.calcular(p);     // { nivel, nombre, porcentaje, puntos, maximo, etapas: [...] }
+insigniaConfianza(c);                // <span> "Confianza alta" para cualquier tarjeta
+```
+
+**Usad siempre `Confianza.perfil(id)` y no `buscarProfesional(id)`** cuando haya que mostrar avales o el estado de alguien: `buscarProfesional` devuelve los datos de partida, sin lo que el usuario ha hecho en la demo.
 
 ### Memoria de la demo (`estado.js`)
 
@@ -182,7 +198,6 @@ El modelo completo está explicado en [`DISENO_FUNCIONAL.md`](DISENO_FUNCIONAL.m
 
 | Tema | Detalle | Cuándo |
 |---|---|:-:|
-| Cálculo del nivel de confianza | Definir la fórmula y mostrar su desglose | Bloque 1 |
 | Orden por relevancia del feed | Definir qué pesa más: rol, fecha, «útiles» | Bloque 2 |
 | Retos que se completan con acciones reales | Conectar cada `accion` de los retos con lo que hace el usuario | Bloque 3 |
 | Sin JavaScript no hay cabecera | Aceptable en un prototipo; en producción la cabecera iría en el HTML | — |

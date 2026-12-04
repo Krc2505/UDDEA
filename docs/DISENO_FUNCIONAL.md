@@ -2,7 +2,7 @@
 
 Qué hace la plataforma, para quién, con qué páginas y en qué orden se construye. Es el documento de referencia del equipo: **si una decisión cambia, se cambia aquí primero**.
 
-> Estado: **Bloque 0 terminado** (base común). Bloques 1 a 4 pendientes.
+> Estado: **Bloques 0 y 1 terminados** (base común y trayectoria verificada). Bloques 2 a 4 pendientes.
 
 ---
 
@@ -68,7 +68,7 @@ flowchart TD
 |---|---|---|:-:|:-:|
 | Portada pública | `index.html` | Propuesta de valor para quien aún no está dentro | 0 | ✅ |
 | Red | `pages/perfiles.html` | Directorio con buscador, filtro por rol y «solo disponibles» | 0 | ✅ |
-| Perfil | `pages/perfil.html` | Mi perfil (`perfil.html`) o el de otro (`perfil.html?id=p3`) con trayectoria verificada | 1 | ⏳ |
+| Perfil | `pages/perfil.html` | Mi perfil (`perfil.html`) o el de otro (`perfil.html?id=p3`) con trayectoria verificada | 1 | ✅ |
 | Mesa de trabajo | `pages/feed.html` | Feed profesional: la pantalla de inicio de la plataforma | 2 | ⏳ |
 | La Temporada | `pages/temporada.html` | Retos, nivel, Convocatoria y recursos desbloqueables | 3 | ⏳ |
 | Oportunidades | `pages/oportunidades.html` | Necesidades de club, ofertas y becas | 4 | ⏳ |
@@ -110,13 +110,40 @@ Cada bloque sigue 4 pasos: **definir → diseñar → construir → revisar**. L
 - Datos de ejemplo de todo el prototipo (`js/datos.js`) y memoria de la demo (`js/estado.js`).
 - Portada pública y Red funcionando.
 
-### Bloque 1 · Trayectoria verificada
+### Bloque 1 · Trayectoria verificada ✅
 
-- Ficha profesional: rol, club, ciudad, objetivo, competencias, idiomas, formación.
-- Trayectoria en línea de tiempo; cada etapa muestra sus avales y si el club la confirma.
-- **Nivel de confianza** con su desglose visible (etapas avaladas, número de avales, clubes que confirman).
-- Acciones: **pedir aval** para una etapa (eligiendo a alguien que coincidió en ese club) y **avalar** a otros.
-- Vista de mi perfil y vista del perfil de otra persona.
+**La regla de confianza** (cabe en una diapositiva):
+
+1. La carrera se divide en **etapas**: club + cargo + años.
+2. Una etapa solo la puede **avalar** quien estuvo en ese club en años que se solapan y tiene su propio perfil verificado (al menos una etapa avalada).
+3. Si el club está **verificado** en UDDEA, puede **confirmar** la etapa.
+4. Cada etapa suma hasta **3 puntos**: +1 primer aval · +1 segundo aval · +1 confirmación del club.
+5. **Confianza = puntos conseguidos / puntos posibles.**
+
+| Nivel | Condición |
+|---|---|
+| 0 · Sin verificar | Ningún punto |
+| 1 · Básica | Algún punto |
+| 2 · Media | ≥ 50 % de los puntos **y** la etapa actual avalada |
+| 3 · Alta | ≥ 80 % de los puntos **y** todas las etapas avaladas |
+
+**Por qué así:**
+- Es **difícil de falsear**: no basta con que un amigo te recomiende; tiene que haber coincidido contigo en ese club, y a él también lo tienen que haber avalado.
+- Es **explicable**: el perfil enseña de dónde sale cada punto, no un número opaco.
+- **Premia la etapa actual**: para un club, lo más importante es lo que haces ahora.
+- Las **oportunidades** (Bloque 4) piden un nivel mínimo, y La Temporada (Bloque 3) tiene retos para subirlo.
+
+**Qué se puede hacer en la demo:**
+
+| Acción | Dónde | Qué pasa |
+|---|---|---|
+| Pedir un aval | Mi perfil → etapa → *Pedir aval* | Solo aparecen quienes coincidieron contigo. Responden solos a los pocos segundos (demo) |
+| Pedir confirmación al club | Mi perfil → etapa → *Pedir confirmación al club* | Solo si el club está verificado |
+| Avalar a otra persona | Su perfil → etapa → *Avalar esta etapa* | Solo si coincidiste con ella; su confianza sube al momento |
+| Marcarse disponible | Mi perfil → interruptor | Se ve en la Red y en el perfil |
+| Ver el siguiente paso | Panel de confianza | Indica la acción que más sube tu nivel |
+
+**Recorrido de la demo con Álex:** empieza en **Básica (33 %)** → pide un aval a Laura Fernández → **Media (50 %)** y ya cumple el mínimo de la oferta de analista del CD Meseta Central → confirmación del club → **67 %** → segundo aval → **Alta (83 %)**.
 
 ### Bloque 2 · Mesa de trabajo
 

@@ -10,12 +10,15 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/perfil.css">
   <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
   <script src="../js/iconos.js" defer></script>
   <script src="../js/datos.js" defer></script>
   <script src="../js/estado.js" defer></script>
   <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
   <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/perfil.js" defer></script>
 </head>
 
 <body data-raiz=".." data-pagina="perfil" data-modo="app">
@@ -24,29 +27,39 @@
 
   <main id="contenido">
     <div class="contenedor">
-      <header class="cabecera-pagina">
-        <p class="cabecera-pagina__etiqueta">Bloque 1</p>
-        <h1>Trayectoria verificada</h1>
-        <p>Cada etapa de una carrera la confirman quienes estuvieron allí. Así un club sabe en quién puede confiar.</p>
-      </header>
-
-      <!-- Contenido pendiente: se construye en el Bloque 1 -->
-      <section class="proximamente" aria-labelledby="proximo-titulo">
-        <div class="proximamente__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-        <div>
-          <p class="antetitulo">En construcción · Bloque 1</p>
-          <h2 id="proximo-titulo">El perfil en el que un club puede confiar</h2>
-          <p class="texto-secundario">Qué habrá en esta página:</p>
-          <ul>
-          <li>Ficha profesional: rol, club, objetivo de carrera, competencias e idiomas.</li>
-          <li>Trayectoria por <strong>etapas</strong> (club, cargo y temporadas).</li>
-          <li>Cada etapa la <strong>avalan</strong> compañeros que coincidieron en ese club y, si el club está verificado, la <strong>confirma el club</strong>.</li>
-          <li><strong>Nivel de confianza transparente</strong>: se ve de dónde sale, no es un número opaco.</li>
-          <li>Pedir un aval y avalar a otros desde el propio perfil.</li>
-          </ul>
-        </div>
-      </section>
+      <!-- Lo rellena js/paginas/perfil.js:
+           perfil.html          → mi perfil (Álex, usuario de la demo)
+           perfil.html?id=p3    → perfil de otra persona -->
+      <div id="perfil" class="perfil" aria-live="polite"></div>
     </div>
+
+    <!-- Ventana para pedir un aval -->
+    <dialog class="dialogo" id="dialogo-aval" aria-labelledby="dialogo-aval-titulo">
+      <form method="dialog" id="form-aval">
+        <div class="dialogo__cabecera">
+          <div>
+            <p class="antetitulo">Pedir aval</p>
+            <h2 id="dialogo-aval-titulo"></h2>
+          </div>
+          <button class="dialogo__cerrar" type="button" data-cerrar aria-label="Cerrar"></button>
+        </div>
+        <div class="dialogo__cuerpo">
+          <p class="texto-secundario" id="dialogo-aval-explicacion"></p>
+          <fieldset class="opciones" id="dialogo-aval-opciones">
+            <legend class="visually-hidden">¿A quién se lo pides?</legend>
+          </fieldset>
+          <div class="campo">
+            <label for="dialogo-aval-mensaje">Mensaje</label>
+            <textarea class="textarea" id="dialogo-aval-mensaje" rows="3"></textarea>
+          </div>
+          <p class="nota-demo">Demo: la otra persona acepta en unos segundos.</p>
+        </div>
+        <div class="dialogo__pie">
+          <button class="btn btn--fantasma" type="button" data-cerrar>Cancelar</button>
+          <button class="btn btn--verificado" type="submit" id="dialogo-aval-enviar">Enviar solicitud</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <div data-layout="pie"></div>

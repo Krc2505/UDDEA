@@ -52,7 +52,9 @@ const DATOS = {
   /* 3. PROFESIONALES --------------------------------------
      trayectoria: etapas de la más reciente a la más antigua.
        hasta: null  → etapa actual
-       avales: ids de quienes confirman esa etapa
+       avales: ids de quienes confirman esa etapa. REGLA: solo
+               puede avalar quien estuvo en ese club en años
+               que se solapan (lo comprueba js/confianza.js)
        club_confirma: el club (verificado) la ha confirmado
      disponible: aparece como "disponible en el mercado"
      mentor: ofrece mentoría
@@ -121,8 +123,8 @@ const DATOS = {
       disponible: false,
       mentor: true,
       trayectoria: [
-        { club: "c3", cargo: "Jefe de análisis", desde: 2020, hasta: null, avales: ["p8", "p10"], club_confirma: true },
-        { club: "c1", cargo: "Analista", desde: 2016, hasta: 2020, avales: ["p1", "p10"], club_confirma: true },
+        { club: "c3", cargo: "Jefe de análisis", desde: 2019, hasta: null, avales: ["p8", "p10"], club_confirma: true },
+        { club: "c1", cargo: "Analista", desde: 2016, hasta: 2019, avales: ["p10", "p4"], club_confirma: true },
       ],
     },
     {
@@ -154,7 +156,7 @@ const DATOS = {
       mentor: false,
       trayectoria: [
         { club: "c4", cargo: "Primer entrenador", desde: 2026, hasta: null, avales: [], club_confirma: false },
-        { club: "c7", cargo: "Primer entrenador", desde: 2022, hasta: 2026, avales: ["p2"], club_confirma: false },
+        { club: "c7", cargo: "Primer entrenador", desde: 2022, hasta: 2026, avales: ["p9"], club_confirma: false },
       ],
     },
     {
@@ -232,6 +234,7 @@ const DATOS = {
       mentor: true,
       trayectoria: [
         { club: "c1", cargo: "Analista de datos", desde: 2019, hasta: null, avales: ["p1", "p3"], club_confirma: true },
+        { club: "c3", cargo: "Analista en prácticas", desde: 2016, hasta: 2019, avales: ["p3"], club_confirma: true },
       ],
     },
   ],

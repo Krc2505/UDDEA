@@ -57,16 +57,18 @@ document.addEventListener("DOMContentLoaded", () => {
     lista.innerHTML = resultado.map(tarjetaPerfil).join("");
   }
 
-  function tarjetaPerfil(p) {
+  function tarjetaPerfil(base) {
+    // Perfil "efectivo": incluye los avales que el usuario haya dado
+    const p = Confianza.perfil(base.id);
     const club = buscarClub(p.club);
-    const avaladas = p.trayectoria.filter((etapa) => etapa.avales.length > 0).length;
-    const total = p.trayectoria.length;
-    const todoAvalado = avaladas === total;
+    const confianza = Confianza.calcular(p);
+    const avaladas = confianza.etapas.filter((etapa) => etapa.avales.length > 0).length;
+    const total = confianza.etapas.length;
 
     return `
       <a class="perfil-card" href="perfil.html?id=${esc(p.id)}">
         <div class="perfil-card__cabecera">
-          ${avatarHTML(p, "l", todoAvalado)}
+          ${avatarHTML(p, "l", confianza.nivel >= 2)}
           <div>
             <h3>${esc(p.nombre)}</h3>
             <p class="perfil-card__rol">${esc(p.rol)}</p>
@@ -77,9 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
           ${p.competencias.slice(0, 2).map((c) => `<li class="chip">${esc(c)}</li>`).join("")}
         </ul>
         <div class="perfil-card__pie">
-          <span class="sello ${avaladas ? "" : "sello--pendiente"}">
-            ${icono("escudo")} ${avaladas} de ${total} ${total === 1 ? "etapa avalada" : "etapas avaladas"}
-          </span>
+          ${insigniaConfianza(confianza)}
+          <span class="texto-secundario">${avaladas}/${total} ${total === 1 ? "etapa avalada" : "etapas avaladas"}</span>
           ${p.disponible ? `<span class="insignia">${icono("rayo")} Disponible</span>` : ""}
           ${p.mentor ? `<span class="insignia insignia--verificado">${icono("mentor")} Mentor/a</span>` : ""}
         </div>

@@ -4,7 +4,7 @@ Prototipo de la comunidad digital de **UDDEA** para profesionales del fútbol: d
 
 Proyecto del reto **ULab UDDEA 2026-27** (Universidad Alfonso X el Sabio), asignatura **Informática 2**.
 
-> **Estado:** versión **0.3 · Bloque 0 terminado**. Base común lista (diseño, datos, cabecera y pie compartidos), portada pública y Red funcionando. Las páginas de los bloques 1 a 4 muestran qué contendrán. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
+> **Estado:** versión **0.4 · Bloques 0 y 1 terminados**. Portada pública, Red y perfil con trayectoria verificada funcionando (pedir avales, avalar, nivel de confianza). Las páginas de los bloques 2 a 4 muestran qué contendrán. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -25,7 +25,7 @@ Las tres forman un ciclo: **participas → ganas confianza → te ven los clubes
 | Bloque | Qué incluye | Estado |
 |:-:|---|:-:|
 | 0 | Base común, portada pública, Red | ✅ |
-| 1 | Perfil con trayectoria verificada | ⏳ |
+| 1 | Perfil con trayectoria verificada | ✅ |
 | 2 | Mesa de trabajo | ⏳ |
 | 3 | La Temporada | ⏳ |
 | 4 | Oportunidades | ⏳ |
@@ -80,7 +80,7 @@ uddea-web/
 ├── index.html                 Portada pública (propuesta de valor)
 ├── pages/
 │   ├── feed.html              Mesa de trabajo          (Bloque 2)
-│   ├── perfil.html            Perfil verificado         (Bloque 1)
+│   ├── perfil.html            Perfil verificado         ✅
 │   ├── perfiles.html          Red de profesionales      ✅
 │   ├── oportunidades.html     Oportunidades             (Bloque 4)
 │   ├── temporada.html         La Temporada              (Bloque 3)
@@ -90,16 +90,19 @@ uddea-web/
 ├── css/
 │   ├── base.css               Variables (colores, espacios…), reset, globales
 │   ├── layout.css             Cabecera, pie, contenedores, rejillas, responsive
-│   ├── components.css         Botones, chips, tarjetas, avatar, insignias…
+│   ├── components.css         Botones, chips, tarjetas, avatar, insignias, diálogo…
+│   ├── perfil.css             Solo para perfil.html
 │   └── portada.css            Solo para index.html
 ├── js/
 │   ├── iconos.js              Iconos SVG
 │   ├── datos.js               Datos de ejemplo de todo el prototipo
 │   ├── estado.js              Memoria de la demo (localStorage)
 │   ├── utilidades.js          Funciones comunes (buscar, fechas, avisos…)
+│   ├── confianza.js           Regla de confianza, avales y perfil efectivo
 │   ├── layout.js              Pinta cabecera, pie y banner en todas las páginas
 │   └── paginas/
-│       └── red.js             Lógica de la Red
+│       ├── red.js             Lógica de la Red
+│       └── perfil.js          Lógica del perfil
 ├── assets/images/             Logo e imagen de portada
 ├── docs/
 │   ├── DISENO_FUNCIONAL.md    Qué hace la plataforma y plan por bloques
