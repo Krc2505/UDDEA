@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de trabajo · UDDEA</title>
+  <meta name="description" content="Necesidades de clubes, ofertas, análisis y preguntas del sector, ordenados por relevancia para tu rol.">
+  <link rel="icon" type="image/png" href="../assets/images/logo_s.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+</head>
+
+<body data-raiz=".." data-pagina="feed" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <header class="cabecera-pagina">
+        <p class="cabecera-pagina__etiqueta">Bloque 2</p>
+        <h1>Mesa de trabajo</h1>
+        <p>Lo que se mueve en el fútbol profesional y te sirve para trabajar: necesidades de clubes, ofertas, análisis y preguntas del sector.</p>
+      </header>
+
+      <!-- Contenido pendiente: se construye en el Bloque 2 -->
+      <section class="proximamente" aria-labelledby="proximo-titulo">
+        <div class="proximamente__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
+        <div>
+          <p class="antetitulo">En construcción · Bloque 2</p>
+          <h2 id="proximo-titulo">Un feed para trabajar, no para pasar el rato</h2>
+          <p class="texto-secundario">Qué habrá en esta página:</p>
+          <ul>
+          <li>Cada publicación tiene un <strong>tipo</strong>: necesidad de club, oferta, análisis, pregunta, movimiento o evento.</li>
+          <li>Cada tipo tiene <strong>su propia acción</strong>: Proponerme, Me interesa, Responder, Guardar.</li>
+          <li>Sin «me gusta»: solo <strong>«Útil»</strong>, que suma reputación a quien publica.</li>
+          <li>Orden por <strong>relevancia para tu rol</strong>, no por popularidad.</li>
+          <li>A los lados: tu perfil con su nivel de confianza y tu jornada de La Temporada.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-layout="pie"></div>
+</body>
+
+</html>
