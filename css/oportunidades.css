@@ -1,0 +1,376 @@
+/* ==========================================================
+   oportunidades.css — Solo para pages/oportunidades.html
+   1. Mi situación
+   2. Tarjeta de oportunidad
+   3. Requisito de confianza y "qué te falta"
+   4. Seguimiento de la candidatura
+   5. Columna lateral
+   6. Responsive
+   ========================================================== */
+
+/* 1. MI SITUACIÓN ----------------------------------------- */
+.mi-situacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-5);
+  margin-bottom: var(--e-5);
+  padding: var(--e-4) var(--e-5);
+  background: var(--blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--r-l);
+}
+
+.mi-situacion__dato {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mi-situacion__dato .antetitulo {
+  margin: 0;
+}
+
+.mi-situacion__dato strong {
+  font-size: var(--texto-xl);
+  line-height: 1;
+}
+
+.mi-situacion__paso {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-left: auto;
+  padding: var(--e-3) var(--e-4);
+  background: var(--verificado-suave);
+  border-radius: var(--r-m);
+  color: var(--verificado);
+  font-size: var(--texto-s);
+}
+
+.mi-situacion__paso svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* 2. TARJETA DE OPORTUNIDAD ------------------------------- */
+.oportunidad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  background: var(--blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--r-l);
+  box-shadow: var(--sombra-s);
+  scroll-margin-top: calc(var(--alto-cabecera) + var(--e-5));
+}
+
+.oportunidad > p {
+  margin: 0;
+  color: var(--gris-700);
+}
+
+.oportunidad .chip {
+  font-size: var(--texto-xs);
+}
+
+/* Llegada desde un enlace directo (#op1) */
+.oportunidad--destacada,
+.oportunidad:target {
+  border: 2px solid var(--temporada);
+  box-shadow: var(--sombra-m);
+}
+
+.oportunidad--enviada {
+  border-color: #9FD3B6;
+}
+
+.oportunidad__cabecera {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--e-4);
+}
+
+.oportunidad__cabecera h2 {
+  margin: 2px 0 4px;
+  font-size: var(--texto-l);
+}
+
+.oportunidad__cabecera .texto-secundario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.oportunidad__cabecera .texto-secundario svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oportunidad__club {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--gris-700);
+  font-size: var(--texto-s);
+  font-weight: 700;
+}
+
+.club-ok svg {
+  width: 16px;
+  height: 16px;
+  color: var(--verificado);
+}
+
+.oportunidad__etiquetas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--e-2);
+}
+
+.oportunidad__etiquetas .tag-tipo svg {
+  width: 14px;
+  height: 14px;
+}
+
+.oportunidad__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--gris-100);
+}
+
+.oportunidad__pie .texto-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oportunidad__pie svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hecho {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--verificado);
+  font-size: var(--texto-s);
+  font-weight: 700;
+}
+
+.hecho svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 3. REQUISITO DE CONFIANZA ------------------------------- */
+.requisito-caja {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-m);
+  font-size: var(--texto-s);
+}
+
+.requisito-caja > svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.requisito-caja div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.requisito-caja ul {
+  margin: var(--e-1) 0 0;
+  padding-left: 1.2em;
+}
+
+.requisito-caja a {
+  font-weight: 700;
+}
+
+.requisito-caja--ok {
+  background: var(--verificado-suave);
+  color: var(--verificado);
+}
+
+.requisito-caja--ok span {
+  color: var(--gris-700);
+}
+
+.requisito-caja--no {
+  background: var(--temporada-suave);
+  color: var(--temporada-texto);
+}
+
+.requisito-caja--no span,
+.requisito-caja--no li {
+  color: var(--gris-700);
+}
+
+/* Al intentar postular sin cumplir: llama la atención */
+.requisito-caja--resaltar {
+  outline: 3px solid var(--temporada);
+  animation: sacudir 0.4s ease;
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* 4. SEGUIMIENTO ------------------------------------------ */
+.seguimiento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seguimiento li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--e-2) var(--e-3);
+  background: var(--gris-100);
+  border-radius: var(--r-m);
+  color: var(--gris-500);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.seguimiento li svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.seguimiento li.ok {
+  background: var(--verificado-suave);
+  color: var(--verificado);
+}
+
+/* 5. COLUMNA LATERAL -------------------------------------- */
+#mis-candidaturas .tarjeta__titulo,
+.como-postular .tarjeta__titulo,
+.para-clubes .tarjeta__titulo {
+  justify-content: flex-start;
+  gap: var(--e-2);
+}
+
+#mis-candidaturas .tarjeta__titulo svg {
+  width: 20px;
+  height: 20px;
+  color: var(--marca-700);
+}
+
+#mis-candidaturas .tarjeta__titulo .texto-secundario {
+  margin-left: auto;
+}
+
+.mini-candidaturas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-candidaturas li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.mini-candidaturas li div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--texto-s);
+  line-height: 1.3;
+}
+
+.mini-candidaturas a strong {
+  color: var(--gris-900);
+}
+
+.mini-candidaturas .texto-secundario {
+  font-size: var(--texto-xs);
+}
+
+.estado-cand {
+  padding: 2px 8px;
+  border-radius: var(--r-pildora);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.estado-cand--enviada { background: var(--gris-100); color: var(--gris-700); }
+.estado-cand--vista   { background: var(--verificado-suave); color: var(--verificado); }
+
+.como-postular ol {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--gris-700);
+  font-size: var(--texto-s);
+}
+
+.como-postular li + li {
+  margin-top: var(--e-2);
+}
+
+.para-clubes p {
+  margin: 0;
+}
+
+/* 6. RESPONSIVE ------------------------------------------- */
+@media (max-width: 900px) {
+  .mi-situacion__paso {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .oportunidad {
+    padding: var(--e-4);
+  }
+
+  .oportunidad__cabecera {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .oportunidad__etiquetas {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .seguimiento {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oportunidades · UDDEA</title>
+  <meta name="description" content="Necesidades de clubes, ofertas de empleo y becas para profesionales del fútbol.">
+  <link rel="icon" type="image/png" href="../assets/images/logo_s.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/oportunidades.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
+  <script src="../js/temporada.js" defer></script>
+  <script src="../js/candidaturas.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/oportunidades.js" defer></script>
+</head>
+
+<body data-raiz=".." data-pagina="oportunidades" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <header class="cabecera-pagina">
+        <p class="cabecera-pagina__etiqueta">Oportunidades</p>
+        <h1>De la confianza a la oportunidad</h1>
+        <p>Necesidades reales de los clubes, ofertas y becas. Postulas con tu trayectoria verificada, sin enviar currículums.</p>
+      </header>
+
+      <!-- Resumen de mi situación (lo rellena oportunidades.js) -->
+      <section class="mi-situacion" id="mi-situacion" aria-label="Tu situación"></section>
+
+      <form class="filtros" id="form-oportunidades" role="search">
+        <div class="buscador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <label class="visually-hidden" for="buscar-oportunidad">Buscar por puesto, club o ciudad</label>
+          <input class="input" type="search" id="buscar-oportunidad" placeholder="Puesto, club o ciudad…">
+        </div>
+        <label class="visually-hidden" for="filtro-rol-op">Filtrar por rol</label>
+        <select class="select" id="filtro-rol-op"></select>
+        <div class="chips" id="filtro-tipo-op" role="group" aria-label="Tipo de oportunidad"></div>
+        <button class="chip" type="button" id="filtro-cumplo" aria-pressed="false">Solo las que cumplo</button>
+      </form>
+
+      <div class="grid-2">
+        <div>
+          <p class="texto-secundario" id="contador-oportunidades" aria-live="polite"></p>
+          <div class="pila" id="lista-oportunidades"></div>
+        </div>
+        <aside class="pila" aria-label="Mis candidaturas">
+          <section class="tarjeta" id="mis-candidaturas"></section>
+          <section class="tarjeta tarjeta--compacta como-postular">
+            <h2 class="tarjeta__titulo">Postular sin currículum</h2>
+            <ol>
+              <li>El club publica lo que necesita y el <strong>nivel de confianza</strong> mínimo.</li>
+              <li>Si lo cumples, te propones con <strong>un clic</strong>.</li>
+              <li>El club recibe tu <strong>perfil verificado</strong>: trayectoria avalada, confianza, objetivo y actividad.</li>
+              <li>Si no lo cumples, la página te dice <strong>qué te falta</strong> y cómo conseguirlo.</li>
+            </ol>
+          </section>
+          <section class="tarjeta tarjeta--compacta para-clubes">
+            <h2 class="tarjeta__titulo">Para los clubes</h2>
+            <p class="texto-secundario">Menos candidaturas que filtrar y más fiables: solo se proponen perfiles con la confianza que el club pide.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="pie"></div>
+</body>
+
+</html>

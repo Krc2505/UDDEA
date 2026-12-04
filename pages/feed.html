@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de trabajo · UDDEA</title>
+  <meta name="description" content="Necesidades de clubes, ofertas, análisis y preguntas del sector, ordenados por relevancia para tu rol.">
+  <link rel="icon" type="image/png" href="../assets/images/logo_s.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/feed.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
+  <script src="../js/temporada.js" defer></script>
+  <script src="../js/candidaturas.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/feed.js" defer></script>
+</head>
+
+<body data-raiz=".." data-pagina="feed" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <div class="app-grid">
+
+        <!-- COLUMNA IZQUIERDA: mi perfil y atajos (la rellena feed.js) -->
+        <aside class="app-grid__lateral" id="lateral-izquierda" aria-label="Tu perfil"></aside>
+
+        <!-- CENTRO: la Mesa de trabajo -->
+        <div class="mesa">
+          <header class="mesa__cabecera">
+            <p class="antetitulo">Mesa de trabajo</p>
+            <h1>Lo que se mueve en tu sector</h1>
+            <p class="texto-secundario">Necesidades de clubes, ofertas, análisis y preguntas. Ordenado por lo que te sirve, no por lo más popular.</p>
+          </header>
+
+          <!-- Publicar -->
+          <form class="tarjeta publicar" id="form-publicar" novalidate>
+            <h2 class="visually-hidden">Publicar en la mesa</h2>
+            <div class="publicar__tipos" role="radiogroup" aria-label="Tipo de publicación">
+              <label><input type="radio" name="tipo" value="analisis" checked> Análisis</label>
+              <label><input type="radio" name="tipo" value="pregunta"> Pregunta</label>
+              <label><input type="radio" name="tipo" value="movimiento"> Movimiento</label>
+            </div>
+            <div class="campo">
+              <label class="visually-hidden" for="publicar-titulo">Título</label>
+              <input class="input" id="publicar-titulo" name="titulo" maxlength="120"
+                placeholder="Título: ¿qué quieres compartir o preguntar?" aria-describedby="publicar-error">
+            </div>
+            <div class="campo">
+              <label class="visually-hidden" for="publicar-texto">Detalle</label>
+              <textarea class="textarea" id="publicar-texto" name="texto" rows="2" maxlength="600"
+                placeholder="Añade el detalle (opcional)"></textarea>
+            </div>
+            <p class="publicar__error" id="publicar-error" role="alert"></p>
+            <div class="publicar__pie">
+              <span class="texto-secundario">Las necesidades y ofertas las publican los clubes verificados.</span>
+              <button class="btn" type="submit">Publicar</button>
+            </div>
+          </form>
+
+          <!-- Filtros y orden -->
+          <div class="mesa__controles">
+            <div class="chips mesa__filtros" id="filtros-tipo" role="group" aria-label="Filtrar por tipo"></div>
+            <div class="mesa__orden">
+              <label for="orden">Ordenar</label>
+              <select class="select" id="orden">
+                <option value="relevancia">Relevantes para mí</option>
+                <option value="fecha">Más recientes</option>
+                <option value="utiles">Más útiles</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="texto-secundario" id="mesa-contador" aria-live="polite"></p>
+          <div class="pila" id="lista-publicaciones"></div>
+        </div>
+
+        <!-- COLUMNA DERECHA: temporada y oportunidades (la rellena feed.js) -->
+        <aside class="app-grid__lateral app-grid__lateral--derecha" id="lateral-derecha" aria-label="Tu temporada y oportunidades"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div data-layout="pie"></div>
+</body>
+
+</html>
