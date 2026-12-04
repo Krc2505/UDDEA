@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil · UDDEA</title>
+  <meta name="description" content="Perfil profesional con trayectoria verificada por avales de compañeros y confirmación de clubes.">
+  <link rel="icon" type="image/png" href="../assets/images/logo_s.png">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/perfil.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
+  <script src="../js/temporada.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/perfil.js" defer></script>
+</head>
+
+<body data-raiz=".." data-pagina="perfil" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>
+
+  <main id="contenido">
+    <div class="contenedor">
+      <!-- Lo rellena js/paginas/perfil.js:
+           perfil.html          → mi perfil (Álex, usuario de la demo)
+           perfil.html?id=p3    → perfil de otra persona -->
+      <div id="perfil" class="perfil" aria-live="polite"></div>
+    </div>
+
+    <!-- Ventana para pedir un aval -->
+    <dialog class="dialogo" id="dialogo-aval" aria-labelledby="dialogo-aval-titulo">
+      <form method="dialog" id="form-aval">
+        <div class="dialogo__cabecera">
+          <div>
+            <p class="antetitulo">Pedir aval</p>
+            <h2 id="dialogo-aval-titulo"></h2>
+          </div>
+          <button class="dialogo__cerrar" type="button" data-cerrar aria-label="Cerrar"></button>
+        </div>
+        <div class="dialogo__cuerpo">
+          <p class="texto-secundario" id="dialogo-aval-explicacion"></p>
+          <fieldset class="opciones" id="dialogo-aval-opciones">
+            <legend class="visually-hidden">¿A quién se lo pides?</legend>
+          </fieldset>
+          <div class="campo">
+            <label for="dialogo-aval-mensaje">Mensaje</label>
+            <textarea class="textarea" id="dialogo-aval-mensaje" rows="3"></textarea>
+          </div>
+          <p class="nota-demo">Demo: la otra persona acepta en unos segundos.</p>
+        </div>
+        <div class="dialogo__pie">
+          <button class="btn btn--fantasma" type="button" data-cerrar>Cancelar</button>
+          <button class="btn btn--verificado" type="submit" id="dialogo-aval-enviar">Enviar solicitud</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <div data-layout="pie"></div>
+</body>
+
+</html>

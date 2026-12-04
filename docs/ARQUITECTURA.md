@@ -1,173 +1,222 @@
 # Arquitectura de la web
 
-Cómo está construida la página y dónde va cada cosa. Pensado para que cualquiera del equipo sepa dónde tocar sin romper nada.
+Cómo está construido el prototipo y dónde tocar cada cosa. Si es tu primera vez en el código, lee esto entero una vez.
 
+---
 
 ## 1. Visión general
 
-La web es **estática**: HTML para la estructura, CSS para el aspecto y JavaScript para el comportamiento. No hay servidor propio ni base de datos; los datos de ejemplo viven en un JSON.
+Web **estática**: HTML, CSS y JavaScript, sin servidor ni base de datos. Los datos de ejemplo viven en un archivo JavaScript y lo que hace el usuario se guarda en su navegador.
 
-```
-flowchart LR  
-  H\["HTML\<br/\>estructura y contenido"\] --\> C\["CSS\<br/\>aspecto"\]  
-  H --\> J\["JS\<br/\>comportamiento"\]  
-  D\["data/datos.json\<br/\>datos de ejemplo"\] -.-\> J
-```
-
-Cada página carga los mismos tres CSS y el mismo JS:
-
-```
-\<link rel="stylesheet" href="css/base.css"\>        \<!-- 1º: variables y reset --\>  
-\<link rel="stylesheet" href="css/layout.css"\>      \<!-- 2º: estructura --\>  
-\<link rel="stylesheet" href="css/components.css"\>  \<!-- 3º: piezas --\>  
-\<script src="js/main.js" defer\>\</script\>
+```mermaid
+flowchart LR
+  H["Página HTML<br/>solo su contenido propio"] --> L["layout.js<br/>cabecera, pie y banner"]
+  D["datos.js<br/>datos de ejemplo"] --> P["paginas/*.js<br/>lógica de cada página"]
+  E["estado.js<br/>memoria de la demo"] <--> P
+  U["utilidades.js + iconos.js"] --> L
+  U --> P
+  P --> H
 ```
 
-> El **orden importa**: `base.css` define las variables que usan los otros dos. Desde `pages/`, las rutas llevan `../` delante.
+### Tres decisiones del Bloque 0 (y por qué)
 
+| Decisión | Antes | Ahora | Por qué |
+|---|---|---|---|
+| **Datos en `.js`** | `data/datos.json` cargado con `fetch` | `js/datos.js` cargado con `<script>` | `fetch` falla al abrir la página con doble clic (`file://`). Con `<script>` funciona siempre, también en GitHub Pages |
+| **Cabecera y pie compartidos** | Copiados a mano en 8 páginas | Los pinta `js/layout.js` | Un cambio de menú se hace en un solo sitio |
+| **Memoria de la demo** | No existía | `js/estado.js` con `localStorage` | Lo que hace el usuario (pedir un aval, completar un reto) se mantiene al cambiar de página |
 
-## 2. HTML
+---
 
-### Plantilla común de página
+## 2. Plantilla de una página
 
+Todas las páginas de `pages/` tienen esta forma:
+
+```html
+<head>
+  ...
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <!-- Orden importante -->
+  <script src="../js/iconos.js" defer></script>
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/estado.js" defer></script>
+  <script src="../js/utilidades.js" defer></script>
+  <script src="../js/confianza.js" defer></script>
+  <script src="../js/temporada.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/paginas/LA-PAGINA.js" defer></script>   <!-- si tiene lógica -->
+</head>
+
+<body data-raiz=".." data-pagina="red" data-modo="app">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div data-layout="cabecera"></div>      <!-- lo rellena layout.js -->
+
+  <main id="contenido">
+    <div class="contenedor">
+      <header class="cabecera-pagina"> ... título de la página ... </header>
+      ... contenido propio ...
+    </div>
+  </main>
+
+  <div data-layout="pie"></div>           <!-- lo rellena layout.js -->
+</body>
 ```
-\<body\>  
-  skip-link                     Enlace "Saltar al contenido" (accesibilidad)  
-  \<header class="site-header"\>  Logo + navegación + Entrar / Afiliarse  
-  \<main id="contenido"\>         Contenido propio de cada página  
-  \<footer class="site-footer"\>  Marca + enlaces + contacto  
-\</body\>
-```
 
-### Reglas
+### Los atributos del `<body>`
 
-- **Cabecera y pie están duplicados** en las 8 páginas (index + 7 de `pages/`). Hay que mantenerlos iguales a mano.
+| Atributo | Valores | Para qué |
+|---|---|---|
+| `data-raiz` | `""` (index) o `".."` (pages) | Construir rutas correctas desde cualquier carpeta (`ruta("pages/feed.html")`) |
+| `data-pagina` | `feed`, `red`, `perfil`, `oportunidades`, `temporada`, `mentoria`, `formacion`, `encuentros`, `portada` | Marcar en el menú la página actual |
+| `data-modo` | `app` o `publico` | Menú de la plataforma o menú de la portada |
 
-- El enlace de la página actual lleva `aria-current="page"` en la navegación.
+### ¿Por qué el orden de los scripts importa?
 
-- En `index.html`, el `\<main\>` contiene las zonas 2 a 7 (ver tabla siguiente). Las páginas internas tienen una sola `section` con el título y el aviso "en construcción".
+Con `defer`, los scripts se ejecutan **en el orden en que aparecen** y cuando el HTML ya está cargado. Cada archivo usa lo que definen los anteriores: `layout.js` usa `icono()` (de `iconos.js`), `DATOS` (de `datos.js`) y `ruta()` (de `utilidades.js`). Si se cambia el orden, aparecen errores del tipo *`icono is not defined`*.
 
-### Zonas de la home
-
-| Nº | Zona | Etiqueta y clase | Dónde se estiliza | Estado |
-| :-: | - | - | - | :-: |
-| 1 | Cabecera | `header.site-header` · `.logo-hibrido` · `.main-nav` · `.header-actions` | `base.css` (logo) y `layout.css` | ✅ |
-| 2 | Portada | `section.hero` · `.hero\_\_texto` · `.search` · `.chips` | `layout.css` y `components.css` | ✅ |
-| 3 | Reto semanal | `aside.reto` · `.reto\_\_etiqueta` · `progress` | — | ⏳ |
-| 4 | Perfiles | `section.perfiles` · `.perfiles\_\_lista` · `.perfil-card` | `layout.css` y `components.css` | ✅ |
-| 5 | Empleo | `section.empleo` · `.section-head` · `.lista` | — | ⏳ |
-| 6 | Foro | `section.foro` · `.section-head` · `.lista` | — | ⏳ |
-| 7 | Más apartados | `section.mas` · `.mas\_\_item` | rejilla en `layout.css` | 🟡 |
-| 8 | Pie | `footer.site-footer` · `.footer\_\_marca` · `.footer\_\_nav` · `.footer\_\_contacto` | `layout.css` | 🟡 |
-
-
-Las zonas 5 y 6 van juntas dentro de un contenedor `.doble` (dos columnas iguales).
-
+---
 
 ## 3. CSS
 
-### Qué va en cada archivo
+| Archivo | Contiene | Se carga en |
+|---|---|---|
+| `base.css` | Variables, reset, estilos globales, foco, accesibilidad | Todas |
+| `layout.css` | Banner, cabecera, menú móvil, contenedores, rejillas, pie, responsive | Todas |
+| `components.css` | Botones, chips, etiquetas, tarjetas, avatar, sello, insignias, progreso, formularios, tarjeta de perfil, «en construcción», avisos, estado vacío | Todas |
+| `portada.css` | Secciones de la portada pública | Solo `index.html` |
+| `perfil.css` | Cabecera de perfil, línea de tiempo, panel de confianza | Solo `perfil.html` |
+| `feed.css` | Publicar, filtros, publicaciones, respuestas, columnas laterales | Solo `feed.html` |
+| `temporada.css` | Cabecera de nivel, calendario de fases, plan, retos, Convocatoria, recursos | Solo `temporada.html` |
 
-| Archivo | Contiene |
-| - | - |
-| `base.css` | Variables `:root`, reset (`box-sizing`), estilos de `body`, enlaces y títulos, ayudas de accesibilidad (`.visually-hidden`, `.skip-link`) y logo híbrido |
-| `layout.css` | Anchos máximos, cabecera, hero, rejillas (`.perfiles\_\_lista`, `.mas`, `.doble`), páginas internas, pie y `@media` |
-| `components.css` | `.btn`, `.chips` y `.chip`, `.perfil-card` y derivados, `.sello`, `.search` y el aviso "en construcción" |
+### Colores: cada idea tiene el suyo
 
+| Variable | Valor | Significado |
+|---|---|---|
+| `--marca-900` / `--marca-700` / `--marca-500` / `--marca-300` / `--marca-100` / `--marca-50` | `#0B3C43` → `#F1F8F8` | Escala del color de UDDEA (sacada del logo) |
+| `--verificado`, `--verificado-suave` | `#1E7A4F`, `#E6F4EC` | **Trayectoria verificada**: avales, sellos |
+| `--temporada`, `--temporada-texto`, `--temporada-suave` | `#F2A93B`, `#8A5A00`, `#FDF3E1` | **La Temporada**: retos, trofeos, botones destacados |
+| `--tipo-necesidad` … `--tipo-evento` | varios | Etiqueta de cada tipo de publicación de la **Mesa de trabajo** |
+| `--gris-900` … `--gris-100` | `#1F2937` → `#F3F4F6` | Textos, bordes, fondos |
 
-### Convención de nombres
+`--temporada` (`#F2A93B`) es un relleno: **no sirve como color de texto sobre blanco** porque no se lee bien. Para texto se usa `--temporada-texto`.
 
-BEM simplificado, en español y sin tildes:
+Las variables antiguas (`--color-primario`, `--color-texto-claro`…) siguen existiendo como alias, para no romper nada.
 
-```
-.bloque            .perfil-card  
-.bloque\_\_elemento  .perfil-card\_\_avatar
-```
+### Escalas
+
+- **Espacios:** `--e-1` (4 px) a `--e-8` (64 px). Usar siempre la escala, no píxeles sueltos.
+- **Radios:** `--r-s`, `--r-m`, `--r-l`, `--r-pildora`.
+- **Sombras:** `--sombra-s`, `--sombra-m`, `--sombra-l`.
+- **Texto:** `--texto-xs` a `--texto-3xl`.
+
+### Clases de maquetación útiles
+
+| Clase | Qué hace |
+|---|---|
+| `.contenedor` | Ancho máximo centrado con margen lateral |
+| `.cabecera-pagina` | Bloque de título de cada página |
+| `.app-grid` | 3 columnas: lateral · contenido · lateral (Mesa de trabajo) |
+| `.grid-2` | Contenido + columna lateral |
+| `.rejilla` | Tarjetas que se colocan solas según el ancho |
+| `.pila` | Elementos uno debajo de otro con separación uniforme |
 
 ### Responsive
 
-Un único punto de corte: **`max-width: 800px`**. Las rejillas de tarjetas usan `repeat(auto-fit, minmax(250px, 1fr))`, que se adaptan solas sin necesidad de `@media`.
+Puntos de corte: **1100 px** (la columna derecha de `.app-grid` baja), **900 px** (menú móvil, todo a una columna) y **520 px** (márgenes más pequeños).
 
-### Variables
+---
 
-Tabla completa de colores y tipografía en el [README](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/README.md#paleta-y-tipografía).
+## 4. JavaScript
 
+| Archivo | Qué define | Lo usan |
+|---|---|---|
+| `iconos.js` | `icono(nombre)` → `<svg>` | Todos |
+| `datos.js` | `DATOS` (clubes, profesionales, publicaciones, oportunidades, temporada…) | Todos |
+| `estado.js` | `Estado.leer()`, `Estado.actualizar(fn)`, `Estado.reiniciar()` | Páginas con acciones |
+| `utilidades.js` | `limpiarTexto`, `esc`, `iniciales`, `buscarProfesional`, `buscarClub`, `fechaRelativa`, `ruta`, `parametro`, `avatarHTML`, `escudoHTML`, `avisar` | Todos |
+| `confianza.js` | `Confianza.perfil(id)`, `Confianza.calcular(p)`, `Confianza.candidatos`, `Confianza.pedirAval`, `Confianza.avalar`… e `insigniaConfianza(resultado)` | Red, perfil y siguientes bloques |
+| `layout.js` | Pinta banner, cabecera y pie; menú móvil; botón «Reiniciar demo»; responde avales pendientes | Todas las páginas |
+| `paginas/perfil.js` | Perfil: cabecera, trayectoria, panel de confianza, ventana de pedir aval | `perfil.html` |
+| `candidaturas.js` | `Candidaturas.requisito(id)`, `Candidaturas.postular(id)`, `Candidaturas.enviada(id)` | Mesa de trabajo y Oportunidades |
+| `temporada.js` | `Temporada.resumen()`, `Temporada.retos()`, `Temporada.convocatoria()`, `Temporada.plan()`, `Temporada.sincronizar()`, `Temporada.simularMercado()` | Temporada, Mesa, perfil y `layout.js` |
+| `paginas/temporada.js` | Página de La Temporada | `temporada.html` |
+| `paginas/feed.js` | Mesa de trabajo: relevancia, filtros, publicar, útil, guardar, responder, apuntarse, proponerse | `feed.html` |
+| `paginas/red.js` | Buscador, filtro por rol y «solo disponibles» de la Red | `perfiles.html` |
 
-## 4. JavaScript (`js/main.js`)
+### Reglas
 
-Carga los perfiles dinámicamente desde el JSON, genera las tarjetas HTML, y filtra los resultados en el buscador de la home ignorando mayúsculas y tildes.
+1. **Escapar siempre** lo que venga de datos o del usuario antes de meterlo en HTML: `${esc(texto)}`. Así un `<script>` escrito en un formulario se muestra como texto y no se ejecuta.
+2. **Comprobar que los elementos existen** antes de usarlos (`if (!lista) return;`).
+3. Cada página con lógica tiene **su propio archivo** en `js/paginas/`.
+4. Todo empieza dentro de `document.addEventListener("DOMContentLoaded", ...)`.
 
+### Trayectoria verificada (`confianza.js`)
+
+La regla completa está en [`DISENO_FUNCIONAL.md`](DISENO_FUNCIONAL.md#bloque-1--trayectoria-verificada-). En código:
+
+```js
+const p = Confianza.perfil("p3");    // datos + lo que hizo el usuario (avales, disponible…)
+const c = Confianza.calcular(p);     // { nivel, nombre, porcentaje, puntos, maximo, etapas: [...] }
+insigniaConfianza(c);                // <span> "Confianza alta" para cualquier tarjeta
 ```
-flowchart LR  
-  A\["El usuario escribe en \#buscar"\] --\> B\["Evento input"\]  
-  B --\> C\["limpiarTexto: minúsculas y sin tildes"\]  
-  C --\> D\{"¿La tarjeta contiene el texto?"\}  
-  D -- Sí --\> E\["display: block"\]  
-  D -- No --\> F\["display: none"\]
+
+**Usad siempre `Confianza.perfil(id)` y no `buscarProfesional(id)`** cuando haya que mostrar avales o el estado de alguien: `buscarProfesional` devuelve los datos de partida, sin lo que el usuario ha hecho en la demo.
+
+### La Temporada (`temporada.js`): retos que se cumplen solos
+
+Ningún reto tiene un botón de «completar». Cada `accion` de `DATOS.temporada.retos` tiene una comprobación en `comprobar(reto)` que mira el Estado: por ejemplo, `marcar_util` cuenta `estado.utiles.length`. Para añadir un reto nuevo:
+
+1. Añadirlo en `js/datos.js` con una `accion` nueva.
+2. Añadir su comprobación en `comprobar()` y su destino en `DONDE` (`js/temporada.js`).
+
+`layout.js` llama a `Temporada.sincronizar()` al cargar cada página y cada vez que cambia el Estado. Si hay retos recién cumplidos, los guarda en `retos_completados` y muestra el aviso (puntos, insignia, recurso y, si toca, subida de nivel). Los puntos **no se guardan**: se calculan siempre a partir de los retos cumplidos, así nunca se descuadran.
+
+### Repintar sin perder lo escrito (Mesa de trabajo)
+
+La Mesa tiene formularios (publicar, responder). Si se volviera a pintar toda la lista al marcar «Útil», se borraría lo que el usuario estuviera escribiendo en otra respuesta. Por eso `feed.js` repinta **solo la tarjeta afectada** (`repintarTarjeta(id)`) y las columnas laterales, que no tienen campos de texto.
+
+### Memoria de la demo (`estado.js`)
+
+```js
+const estado = Estado.leer();                         // leer
+Estado.actualizar((e) => { e.puntos += 40; });         // cambiar y guardar
+window.addEventListener("estado:cambio", repintar);   // reaccionar a cambios
 ```
 
-Detalles a tener en cuenta:
+Campos: `perfil`, `avales_pedidos`, `avales_dados` (Bloque 1), `utiles`, `respuestas`, `publicaciones_nuevas`, `guardados`, `inscripciones` (Bloque 2), `retos_completados`, `mercado_simulado` (Bloque 3) y `candidaturas` (Bloque 4).
 
-- `limpiarTexto()` pasa a minúsculas y quita las tildes con `normalize("NFD")` para que "analisis" encuentre "Análisis".
+Si `localStorage` no está disponible (algunos modos privados), la demo funciona igual pero se olvida al recargar.
 
-- El formulario **no se envía** (`preventDefault`): la búsqueda ocurre en la propia página.
+---
 
-- Solo filtra elementos `.perfil-card`, que hoy existen únicamente en la home. En el resto de páginas el script no hace nada (comprueba antes que `\#buscar` exista).
+## 5. Datos
 
+El modelo completo está explicado en [`DISENO_FUNCIONAL.md`](DISENO_FUNCIONAL.md#6-datos-de-ejemplo) y comentado en [`js/datos.js`](../js/datos.js).
 
-## 5. Datos (`data/datos.json`)
+`DATOS.hoy` fija la fecha de la demo (`2026-12-04`) para que textos como «hace 2 días» no cambien con el paso del tiempo.
 
-Datos de ejemplo para sustituir los textos entre corchetes de las tarjetas. Los datos ya se cargan automáticamente en el index mediante fetch().
+---
 
-| Campo | Tipo | Ejemplo | Descripción |
-| - | - | - | - |
-| `id` | número | `1` | Identificador único |
-| `nombre` | texto | `"Carlos M."` | Nombre mostrado |
-| `rol` | texto | `"Dirección deportiva"` | Rol profesional |
-| `club` | texto | `"Club Deportivo Norte"` | Club actual |
-| `ciudad` | texto | “Madrid” | Ciudad |
-| `validado` | booleano | `true` | Si muestra el sello "Trayectoria validada" |
-| `avatar\_url` | texto | `""` | Ruta de la imagen (vacío = círculo gris) |
+## 6. Accesibilidad
 
+- Enlace «Saltar al contenido» en todas las páginas.
+- Foco visible al navegar con teclado (`:focus-visible`).
+- Menú móvil con `aria-expanded` y `aria-controls`; se cierra con `Escape`.
+- Submenú «Más» con `<details>`: funciona sin JavaScript y con teclado.
+- Página actual marcada con `aria-current="page"`.
+- Avisos flotantes con `role="status"` (los lee el lector de pantalla).
+- Contador de resultados de la Red con `aria-live="polite"`.
+- Iconos decorativos con `aria-hidden="true"`.
+- Avatares con iniciales: no se usan fotos de personas.
+- Animaciones reducidas si el sistema lo pide (`prefers-reduced-motion`).
 
-Plan previsto: `fetch("data/datos.json")` → recorrer `perfiles` → crear una `.perfil-card` por cada uno. Para que `fetch` funcione hay que usar un [servidor local](file:///home/jheremy/Documentos/2do%20año/Proyecto%20ULAB/uddea-web/README.md#cómo-ejecutarlo-en-local).
+---
 
-> Son datos de ejemplo. Conviene confirmar que los nombres son ficticios, para no asociar personas inventadas con clubes reales.
+## 7. Pendientes técnicos
 
-
-## 6. Recursos (`assets/`)
-
-- `images/`: logo y otras imágenes. `icons/`: iconos.
-
-- El logo actual es un **prototipo generado**. Sustituir por el oficial cuando UDDEA lo facilite y revisar entonces la paleta.
-
-
-## 7. Accesibilidad (lo que ya se cumple)
-
-- Enlace "Saltar al contenido" al principio de cada página.
-
-- Etiqueta oculta (`.visually-hidden`) en el campo del buscador.
-
-- Secciones con `aria-labelledby` y navegaciones con `aria-label`.
-
-- `aria-current="page"` en el enlace de la página actual.
-
-- Avatares decorativos con `aria-hidden="true"`; imágenes con `alt`.
-
-
-## 8. Deuda técnica y pendientes
-
-Detectados al revisar el código actual.
-
-| Tema | Detalle | Prioridad |
-| - | - | :-: |
-| Estilos sin hacer | `.reto`, `.reto\_\_etiqueta`, `progress`, `.section-head`, `.lista`, `.mas\_\_item`, `.footer\_\_marca`, `.footer\_\_contacto` y `\[aria-current="page"\]` no tienen CSS | Alta |
-| Buscador | Impide el envío del formulario y solo filtra tarjetas de la home, así que su `action="pages/perfiles.html"` queda sin efecto. Decidir si busca en la página o lleva al directorio | Alta |
-| Nombre del logo | `Logo UDDEA simple(imagen prototipo generada).png` tiene espacios y paréntesis. Renombrar a `logo-uddea.png` y actualizar las 8 páginas | Media |
-| Favicon | Solo está en `index.html`; falta en `pages/` (con ruta `../assets/...`) | Media |
-| Comentarios de color | La cabecera de `base.css` y la sombra del hero en `layout.css` aún citan la paleta anterior (`\#0B3D2E`…) | Media |
-| `@media` | `.hero` y `.site-footer` son `flex`, así que `grid-template-columns` no les afecta; basta con `flex-direction` | Baja |
-| Cabecera y pie repetidos | Mantener 8 copias a mano. Más adelante, generarlos con JavaScript | Baja |
-| Indentación | 2 espacios en `base.css` y 3 en `layout.css` y `components.css` | Baja |
-
-
+| Tema | Detalle | Cuándo |
+|---|---|:-:|
+| Sin JavaScript no hay cabecera | Aceptable en un prototipo; en producción la cabecera iría en el HTML | — |
+| `assets/icons/` vacío | Los iconos están en `iconos.js`; se puede borrar la carpeta | Cuando se quiera |

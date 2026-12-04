@@ -4,173 +4,230 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UDDEA · Comunidad digital del fútbol profesional</title>
+  <title>UDDEA · La red de confianza del fútbol profesional</title>
   <meta name="description"
-    content="Comunidad digital de profesionales del fútbol: perfiles verificados, empleo, foro, mentoría, certificación y encuentros.">
-  <link rel="stylesheet" href="css/base.css">
+    content="Comunidad digital para profesionales del fútbol: trayectorias verificadas, necesidades reales de los clubes y una temporada de retos que premia la constancia.">
   <link rel="icon" type="image/png" href="assets/images/logo_s.png">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/portada.css">
+  <!-- Orden importante: iconos y datos primero, luego estado, utilidades y layout -->
+  <script src="js/iconos.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/estado.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/confianza.js" defer></script>
+  <script src="js/temporada.js" defer></script>
+  <script src="js/layout.js" defer></script>
 </head>
 
-<body>
+<!-- Portada pública: la propuesta de valor para quien aún no está dentro -->
+<body data-raiz="" data-pagina="portada" data-modo="publico">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <!-- 1. CABECERA (se repite igual en todas las páginas) -->
-  <header class="site-header">
-    <a class="logo-hibrido" href="index.html">
-      <img src="assets/images/logo_s.png" alt="Símbolo UDDEA" height="35">
-      <span class="logo-texto">UDDEA</span>
-    </a>
-    <nav class="main-nav" aria-label="Principal">
-      <ul>
-        <li><a href="pages/perfiles.html">Perfiles</a></li>
-        <li><a href="pages/empleo.html">Empleo</a></li>
-        <li><a href="pages/foro.html">Foro</a></li>
-        <li><a href="pages/mentoria.html">Mentoría</a></li>
-        <li><a href="pages/certificacion.html">Certificación</a></li>
-        <li><a href="pages/encuentros.html">Encuentros</a></li>
-      </ul>
-    </nav>
-    <div class="header-actions">
-      <a href="pages/mi-cuenta.html">Entrar</a>
-      <a class="btn" href="pages/mi-cuenta.html">Afiliarse</a>
-    </div>
-  </header>
+  <div data-layout="cabecera"></div>
 
   <main id="contenido">
-    <!-- 2. PORTADA: titular + buscador + Tarjeta de Reto -->
-    <section class="hero" aria-labelledby="hero-titulo">
 
-      <!-- Columna Izquierda: Textos y Buscador -->
-      <div class="hero__texto">
-        <h1 id="hero-titulo">La comunidad del fútbol profesional</h1>
-        <p>Conecta con dirección deportiva, secretaría técnica, clubes y partners. Perfiles validados, empleo, formación
-          y conversación en un solo lugar.</p>
+    <!-- 1. PORTADA ================================================= -->
+    <section class="portada-hero" aria-labelledby="hero-titulo">
+      <div class="contenedor portada-hero__dentro">
+        <div class="portada-hero__texto">
+          <p class="portada-hero__antetitulo">Comunidad digital para profesionales del fútbol</p>
+          <h1 id="hero-titulo">La red de confianza del fútbol profesional</h1>
+          <p class="portada-hero__intro">
+            Trayectorias avaladas por quienes trabajaron contigo, las necesidades reales de los clubes en una sola
+            mesa de trabajo y una temporada de retos que convierte tu constancia en oportunidades.
+          </p>
+          <div class="portada-hero__botones">
+            <a class="btn btn--grande btn--temporada" href="pages/feed.html">Entrar a la demo</a>
+            <a class="btn btn--grande btn--claro" href="pages/perfil.html?id=p3">Ver un perfil verificado</a>
+          </div>
+        </div>
 
-        <form id="form-buscador" class="search" role="search" action="pages/perfiles.html" method="get">
-          <label class="visually-hidden" for="buscar">Buscar perfil, club u oferta</label>
-          <input type="search" id="buscar" name="q" placeholder="Buscar perfil, club u oferta…">
-          <button class="btn" type="submit">Buscar</button>
-        </form>
+        <!-- Vista previa de un perfil verificado (ilustración, datos ficticios) -->
+        <div class="vista-perfil" aria-label="Ejemplo de perfil verificado">
+          <div class="vista-perfil__cabecera">
+            <span class="avatar avatar--l avatar--verificado" aria-hidden="true">DR</span>
+            <div>
+              <p class="vista-perfil__nombre">David Romero</p>
+              <p class="vista-perfil__rol">Jefe de análisis · Atlético Guadalquivir</p>
+            </div>
+          </div>
 
-        <ul class="chips" aria-label="Búsquedas rápidas">
-          <li><a class="chip" href="pages/perfiles.html">Dirección deportiva</a></li>
-          <li><a class="chip" href="pages/perfiles.html">Secretaría técnica</a></li>
-          <li><a class="chip" href="pages/perfiles.html">Análisis</a></li>
-          <li><a class="chip" href="pages/perfiles.html">Jugadores</a></li>
-        </ul>
+          <p class="antetitulo">Trayectoria</p>
+          <ol class="vista-perfil__etapas">
+            <li>
+              <span class="avatar avatar--club avatar--s" aria-hidden="true">AG</span>
+              <span><strong>Atlético Guadalquivir</strong><br>2019 – actualidad</span>
+              <span class="insignia insignia--verificado">2 avales · club ✓</span>
+            </li>
+            <li>
+              <span class="avatar avatar--club avatar--s" aria-hidden="true">MC</span>
+              <span><strong>CD Meseta Central</strong><br>2016 – 2019</span>
+              <span class="insignia insignia--verificado">2 avales · club ✓</span>
+            </li>
+          </ol>
+
+          <div class="vista-perfil__confianza">
+            <span>Confianza</span>
+            <div class="progreso progreso--verificado"><div class="progreso__relleno" style="width: 100%"></div></div>
+            <strong>Alta</strong>
+          </div>
+
+          <p class="vista-perfil__convocatoria">
+            <span class="insignia">★ En la Convocatoria de la jornada 15</span>
+          </p>
+        </div>
       </div>
-
-      <!-- Columna Derecha: Tarjeta del Reto -->
-      <aside class="reto" aria-labelledby="reto-titulo">
-        <p class="reto__etiqueta">RETO DE LA SEMANA</p>
-        <h2 id="reto-titulo">[Título del reto]</h2>
-        <p>Completa el reto y gana la insignia <strong>[Nombre de la insignia]</strong> en tu perfil.</p>
-
-        <progress value="30" max="100">30%</progress>
-
-        <a href="#" class="btn btn--reto">Ver retos</a>
-      </aside>
-
     </section>
 
-    <!-- 4. PERFILES VERIFICADOS -->
-    <section class="perfiles" aria-labelledby="perfiles-titulo">
-      <div class="section-head">
-        <h2 id="perfiles-titulo">Perfiles verificados</h2>
-        <a href="pages/perfiles.html">Ver todos →</a>
+    <!-- 2. EL PROBLEMA ============================================ -->
+    <section class="portada-seccion" id="problema" aria-labelledby="problema-titulo">
+      <div class="contenedor">
+        <p class="antetitulo">El problema</p>
+        <h2 id="problema-titulo">Los profesionales del fútbol trabajan con contactos, pero no tienen dónde encontrarlos</h2>
+        <ul class="problemas">
+          <li>
+            <strong>Dispersos</strong>
+            <span>Cada uno está en una plataforma distinta: redes generalistas, grupos de mensajería, contactos personales.</span>
+          </li>
+          <li>
+            <strong>Sin confianza verificable</strong>
+            <span>Cualquiera puede decir que trabajó en un club. No hay forma sencilla de comprobarlo.</span>
+          </li>
+          <li>
+            <strong>Sin herramientas del sector</strong>
+            <span>Las redes generalistas no entienden qué necesita una secretaría técnica o un analista.</span>
+          </li>
+        </ul>
       </div>
-      <!-- Añadimos el ID y dejamos el contenedor vacío para que JS haga el trabajo -->
-      <div id="lista-perfiles" class="perfiles__lista"></div>
     </section>
 
-    <!-- SECCIÓN DOBLE (5. Empleo y 6. Foro) -->
-    <div class="doble">
+    <!-- 3. LAS TRES IDEAS ========================================= -->
+    <section class="portada-seccion portada-seccion--gris" id="ideas" aria-labelledby="ideas-titulo">
+      <div class="contenedor">
+        <p class="antetitulo">La propuesta</p>
+        <h2 id="ideas-titulo">Tres ideas que funcionan juntas</h2>
 
-      <!-- 5. BOLSA DE EMPLEO -->
-      <section class="empleo" aria-labelledby="empleo-titulo">
-        <div class="section-head">
-          <h2 id="empleo-titulo">Bolsa de empleo</h2>
-          <a href="pages/empleo.html" class="enlace-flecha">Ver ofertas →</a>
+        <div class="pilares">
+          <article class="pilar pilar--verificado">
+            <div class="pilar__icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            </div>
+            <h3>Trayectoria verificada</h3>
+            <p>En otras redes cualquiera escribe una recomendación. Aquí <strong>cada etapa la confirma quien estuvo allí</strong>.</p>
+            <ul>
+              <li>Avales por etapa, no recomendaciones genéricas</li>
+              <li>El club verificado confirma la etapa</li>
+              <li>Nivel de confianza que se puede explicar</li>
+            </ul>
+            <a class="enlace-flecha" href="pages/perfil.html?id=p3">Ver un perfil →</a>
+          </article>
+
+          <article class="pilar pilar--marca">
+            <div class="pilar__icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
+            </div>
+            <h3>Mesa de trabajo</h3>
+            <p>Un feed para trabajar, no para pasar el rato: <strong>necesidades de clubes, ofertas, análisis y preguntas</strong> del sector.</p>
+            <ul>
+              <li>Cada publicación tiene un tipo y una acción</li>
+              <li>«Útil» en lugar de «me gusta»</li>
+              <li>Ordenado por relevancia para tu rol</li>
+            </ul>
+            <a class="enlace-flecha" href="pages/feed.html">Abrir la mesa →</a>
+          </article>
+
+          <article class="pilar pilar--temporada">
+            <div class="pilar__icono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg>
+            </div>
+            <h3>La Temporada</h3>
+            <p>Retos organizados <strong>como una temporada de fútbol</strong>, adaptados a tu objetivo de carrera.</p>
+            <ul>
+              <li>Pretemporada, jornadas y mercado de fichajes</li>
+              <li>Retos que mejoran tu perfil, no minijuegos</li>
+              <li>Premio: entrar en la Convocatoria que ven los clubes</li>
+            </ul>
+            <a class="enlace-flecha" href="pages/temporada.html">Ver la temporada →</a>
+          </article>
         </div>
-        <ul class="lista">
-          <li>
-            <h3>[Puesto]</h3>
-            <p><span>[Club] [Ciudad]</span> | <a href="#">Ver oferta</a></p>
-          </li>
-          <li>
-            <h3>[Puesto]</h3>
-            <p><span>[Club] [Ciudad]</span> | <a href="#">Ver oferta</a></p>
-          </li>
-          <li>
-            <h3>[Puesto]</h3>
-            <p><span>[Partner] [Ciudad]</span> | <a href="#">Ver oferta</a></p>
-          </li>
-        </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. FORO TEMÁTICO -->
-      <section class="foro" aria-labelledby="foro-titulo">
-        <div class="section-head">
-          <h2 id="foro-titulo">Foro temático</h2>
-          <a href="pages/foro.html" class="enlace-flecha">Ir al foro →</a>
+    <!-- 4. EL CICLO ============================================== -->
+    <section class="portada-seccion" id="ciclo" aria-labelledby="ciclo-titulo">
+      <div class="contenedor">
+        <p class="antetitulo">Cómo funciona</p>
+        <h2 id="ciclo-titulo">Un ciclo que se alimenta solo</h2>
+        <p class="portada-seccion__intro">
+          Cuanto más participas, más confianza tiene tu perfil. Cuanta más confianza, más te ven los clubes. Y cada
+          oportunidad es un motivo para volver.
+        </p>
+
+        <ol class="ciclo">
+          <li>
+            <span class="ciclo__numero">1</span>
+            <strong>Participas</strong>
+            <span>Publicas un análisis, respondes una pregunta, avalas a un excompañero.</span>
+          </li>
+          <li>
+            <span class="ciclo__numero">2</span>
+            <strong>Ganas confianza</strong>
+            <span>Tus etapas se avalan y tu reputación sube en La Temporada.</span>
+          </li>
+          <li>
+            <span class="ciclo__numero">3</span>
+            <strong>Te ven los clubes</strong>
+            <span>Entras en la Convocatoria de la jornada y cumples los mínimos de confianza.</span>
+          </li>
+          <li>
+            <span class="ciclo__numero">4</span>
+            <strong>Llegan oportunidades</strong>
+            <span>Necesidades, ofertas y becas a las que postulas con tu trayectoria.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. PARA QUIÉN ============================================ -->
+    <section class="portada-seccion portada-seccion--gris" id="para-quien" aria-labelledby="quien-titulo">
+      <div class="contenedor">
+        <p class="antetitulo">Para quién</p>
+        <h2 id="quien-titulo">Para quienes toman decisiones en el fútbol</h2>
+        <div class="rejilla">
+          <a class="perfil-tipo" href="pages/perfiles.html?rol=Dirección%20deportiva">
+            <strong>Dirección deportiva</strong>
+            <span>Perfiles en los que confiar y necesidades cubiertas más rápido.</span>
+          </a>
+          <a class="perfil-tipo" href="pages/perfiles.html?rol=Scouting">
+            <strong>Scouts y analistas</strong>
+            <span>Un escaparate para su trabajo y las preguntas de su especialidad.</span>
+          </a>
+          <a class="perfil-tipo" href="pages/perfiles.html?rol=Entrenador%2Fa">
+            <strong>Entrenadores y coordinadores</strong>
+            <span>Trayectoria visible y contacto directo con los clubes.</span>
+          </a>
+          <a class="perfil-tipo" href="pages/perfiles.html">
+            <strong>Nuevos profesionales</strong>
+            <span>Retos y mentores para entrar en el sector con buen pie.</span>
+          </a>
         </div>
-        <ul class="lista">
-          <li>
-            <h3>[Título del hilo]</h3>
-            <p><span>por [Nombre]</span> | <span>Dirección deportiva</span></p>
-          </li>
-          <li>
-            <h3>[Título del hilo]</h3>
-            <p><span>por [Nombre]</span> | <span>Análisis</span></p>
-          </li>
-          <li>
-            <h3>[Título del hilo]</h3>
-            <p><span>por [Nombre]</span> | <span>Secretaría técnica</span></p>
-          </li>
-        </ul>
-      </section>
+      </div>
+    </section>
 
-    </div>
-
-    <!-- 7. MÁS APARTADOS (Mentoría, Certificación, Encuentros) -->
-    <section class="mas" aria-label="Más apartados de la comunidad">
-      <article class="mas__item">
-        <h3>Mentoría y embajadores</h3>
-        <p>Profesionales con experiencia que acompañan y activan los temas de la comunidad.</p>
-        <a href="pages/mentoria.html" class="enlace-flecha">Conocer mentores →</a>
-      </article>
-
-      <article class="mas__item">
-        <h3>Certificación</h3>
-        <p>Formación continua cuyos certificados se suman a tu trayectoria validada.</p>
-        <a href="pages/certificacion.html" class="enlace-flecha">Ver formación →</a>
-      </article>
-
-      <article class="mas__item">
-        <h3>Encuentros</h3>
-        <p>Eventos online y presenciales para hacer networking con el sector.</p>
-        <a href="pages/encuentros.html" class="enlace-flecha">Ver calendario →</a>
-      </article>
+    <!-- 6. LLAMADA FINAL ========================================= -->
+    <section class="portada-final" aria-labelledby="final-titulo">
+      <div class="contenedor">
+        <h2 id="final-titulo">Pruébalo con un perfil de ejemplo</h2>
+        <p>Entrarás como Álex Navarro, analista de rendimiento que quiere dar el salto a Primera Federación.</p>
+        <a class="btn btn--grande btn--temporada" href="pages/feed.html">Entrar a la demo</a>
+      </div>
     </section>
   </main>
 
-  <!-- 8. PIE DE PÁGINA (se repite igual en todas las páginas) -->
-  <footer class="site-footer">
-    <div class="footer__marca">
-      <strong>UDDEA</strong>
-      <p>Gestión deportiva y comunidad del fútbol.</p>
-    </div>
-    <nav class="footer__nav" aria-label="Secciones"><a href="pages/perfiles.html">Perfiles</a> · <a
-        href="pages/empleo.html">Empleo</a> · <a href="pages/foro.html">Foro</a> · <a
-        href="pages/mentoria.html">Mentoría</a> · <a href="pages/certificacion.html">Certificación</a> · <a
-        href="pages/encuentros.html">Encuentros</a></nav>
-    <address class="footer__contacto">
-      Contacto: <a href="mailto:info@uddea.es">info@uddea.es</a>
-    </address>
-  </footer>
+  <div data-layout="pie"></div>
 </body>
 
 </html>
