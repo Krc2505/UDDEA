@@ -5,9 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). C
 ## [Sin publicar]
 
 ### Pendiente
-- Bloque 2: Mesa de trabajo.
 - Bloque 3: La Temporada.
 - Bloque 4: Oportunidades.
+
+## [0.5.0] · Bloque 2: Mesa de trabajo
+
+### Añadido
+- Mesa de trabajo (`feed.html`, `js/paginas/feed.js`, `css/feed.css`) con 3 columnas: mi perfil y atajos · publicaciones · mi Temporada y oportunidades.
+- Seis tipos de publicación con acción propia: Proponerme, Me interesa, Recomendar, Guardar, Responder, Apuntarme, Ver su trayectoria.
+- Botón «Útil» en lugar de «me gusta».
+- Orden por relevancia para el rol (rol, fecha, útiles, confianza, coincidencias) y «¿Por qué lo veo?» en cada publicación.
+- Publicar análisis, preguntas y movimientos, con validación del título.
+- Filtros por tipo, «Para mi rol», guardados y mis publicaciones; orden por relevancia, fecha o útiles.
+- `js/candidaturas.js`: proponerse a una oportunidad solo si se cumple el nivel de confianza que pide.
+- Nuevo campo `inscripciones` en la memoria de la demo.
 
 ## [0.4.0] · Bloque 1: trayectoria verificada
 

@@ -86,6 +86,7 @@ Con `defer`, los scripts se ejecutan **en el orden en que aparecen** y cuando el
 | `components.css` | Botones, chips, etiquetas, tarjetas, avatar, sello, insignias, progreso, formularios, tarjeta de perfil, «en construcción», avisos, estado vacío | Todas |
 | `portada.css` | Secciones de la portada pública | Solo `index.html` |
 | `perfil.css` | Cabecera de perfil, línea de tiempo, panel de confianza | Solo `perfil.html` |
+| `feed.css` | Publicar, filtros, publicaciones, respuestas, columnas laterales | Solo `feed.html` |
 
 ### Colores: cada idea tiene el suyo
 
@@ -136,6 +137,8 @@ Puntos de corte: **1100 px** (la columna derecha de `.app-grid` baja), **900 px*
 | `confianza.js` | `Confianza.perfil(id)`, `Confianza.calcular(p)`, `Confianza.candidatos`, `Confianza.pedirAval`, `Confianza.avalar`… e `insigniaConfianza(resultado)` | Red, perfil y siguientes bloques |
 | `layout.js` | Pinta banner, cabecera y pie; menú móvil; botón «Reiniciar demo»; responde avales pendientes | Todas las páginas |
 | `paginas/perfil.js` | Perfil: cabecera, trayectoria, panel de confianza, ventana de pedir aval | `perfil.html` |
+| `candidaturas.js` | `Candidaturas.requisito(id)`, `Candidaturas.postular(id)`, `Candidaturas.enviada(id)` | Mesa de trabajo y Oportunidades |
+| `paginas/feed.js` | Mesa de trabajo: relevancia, filtros, publicar, útil, guardar, responder, apuntarse, proponerse | `feed.html` |
 | `paginas/red.js` | Buscador, filtro por rol y «solo disponibles» de la Red | `perfiles.html` |
 
 ### Reglas
@@ -157,6 +160,10 @@ insigniaConfianza(c);                // <span> "Confianza alta" para cualquier t
 
 **Usad siempre `Confianza.perfil(id)` y no `buscarProfesional(id)`** cuando haya que mostrar avales o el estado de alguien: `buscarProfesional` devuelve los datos de partida, sin lo que el usuario ha hecho en la demo.
 
+### Repintar sin perder lo escrito (Mesa de trabajo)
+
+La Mesa tiene formularios (publicar, responder). Si se volviera a pintar toda la lista al marcar «Útil», se borraría lo que el usuario estuviera escribiendo en otra respuesta. Por eso `feed.js` repinta **solo la tarjeta afectada** (`repintarTarjeta(id)`) y las columnas laterales, que no tienen campos de texto.
+
 ### Memoria de la demo (`estado.js`)
 
 ```js
@@ -165,7 +172,7 @@ Estado.actualizar((e) => { e.puntos += 40; });         // cambiar y guardar
 window.addEventListener("estado:cambio", repintar);   // reaccionar a cambios
 ```
 
-Campos preparados para los siguientes bloques: `avales_pedidos`, `avales_dados` (Bloque 1), `utiles`, `respuestas`, `publicaciones_nuevas`, `guardados` (Bloque 2), `puntos`, `retos_completados`, `recursos` (Bloque 3) y `candidaturas` (Bloque 4).
+Campos: `perfil`, `avales_pedidos`, `avales_dados` (Bloque 1), `utiles`, `respuestas`, `publicaciones_nuevas`, `guardados`, `inscripciones` (Bloque 2), `puntos`, `retos_completados`, `recursos` (Bloque 3) y `candidaturas` (Bloque 4).
 
 Si `localStorage` no está disponible (algunos modos privados), la demo funciona igual pero se olvida al recargar.
 
@@ -198,7 +205,6 @@ El modelo completo está explicado en [`DISENO_FUNCIONAL.md`](DISENO_FUNCIONAL.m
 
 | Tema | Detalle | Cuándo |
 |---|---|:-:|
-| Orden por relevancia del feed | Definir qué pesa más: rol, fecha, «útiles» | Bloque 2 |
 | Retos que se completan con acciones reales | Conectar cada `accion` de los retos con lo que hace el usuario | Bloque 3 |
 | Sin JavaScript no hay cabecera | Aceptable en un prototipo; en producción la cabecera iría en el HTML | — |
 | `assets/icons/` vacío | Los iconos están en `iconos.js`; se puede borrar la carpeta | Cuando se quiera |

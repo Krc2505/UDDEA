@@ -29,6 +29,7 @@ const Estado = (() => {
     respuestas: [],           // respuestas escritas por el usuario (Bloque 2)
     publicaciones_nuevas: [], // publicaciones creadas por el usuario (Bloque 2)
     guardados: [],            // publicaciones guardadas (Bloque 2)
+    inscripciones: [],        // eventos a los que se ha apuntado (Bloque 2)
     puntos: 120,              // puntos de la Temporada (Bloque 3)
     retos_completados: ["r2"],// ids de retos ya cumplidos (Bloque 3)
     recursos: [],             // recursos desbloqueados (Bloque 3)

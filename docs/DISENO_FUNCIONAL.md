@@ -2,7 +2,7 @@
 
 Qué hace la plataforma, para quién, con qué páginas y en qué orden se construye. Es el documento de referencia del equipo: **si una decisión cambia, se cambia aquí primero**.
 
-> Estado: **Bloques 0 y 1 terminados** (base común y trayectoria verificada). Bloques 2 a 4 pendientes.
+> Estado: **Bloques 0, 1 y 2 terminados** (base común, trayectoria verificada y Mesa de trabajo). Bloques 3 y 4 pendientes.
 
 ---
 
@@ -69,7 +69,7 @@ flowchart TD
 | Portada pública | `index.html` | Propuesta de valor para quien aún no está dentro | 0 | ✅ |
 | Red | `pages/perfiles.html` | Directorio con buscador, filtro por rol y «solo disponibles» | 0 | ✅ |
 | Perfil | `pages/perfil.html` | Mi perfil (`perfil.html`) o el de otro (`perfil.html?id=p3`) con trayectoria verificada | 1 | ✅ |
-| Mesa de trabajo | `pages/feed.html` | Feed profesional: la pantalla de inicio de la plataforma | 2 | ⏳ |
+| Mesa de trabajo | `pages/feed.html` | Feed profesional: la pantalla de inicio de la plataforma | 2 | ✅ |
 | La Temporada | `pages/temporada.html` | Retos, nivel, Convocatoria y recursos desbloqueables | 3 | ⏳ |
 | Oportunidades | `pages/oportunidades.html` | Necesidades de club, ofertas y becas | 4 | ⏳ |
 | Mentoría | `pages/mentoria.html` | Mentores y emparejamiento | Extra | ⏳ |
@@ -145,13 +145,36 @@ Cada bloque sigue 4 pasos: **definir → diseñar → construir → revisar**. L
 
 **Recorrido de la demo con Álex:** empieza en **Básica (33 %)** → pide un aval a Laura Fernández → **Media (50 %)** y ya cumple el mínimo de la oferta de analista del CD Meseta Central → confirmación del club → **67 %** → segundo aval → **Alta (83 %)**.
 
-### Bloque 2 · Mesa de trabajo
+### Bloque 2 · Mesa de trabajo ✅
 
-- Feed con los 6 tipos de publicación y su acción propia (*Proponerme*, *Me interesa*, *Responder*, *Guardar*…).
-- Reacción **Útil** (suma reputación al autor).
-- Filtros por tipo y orden por relevancia para el rol del usuario.
-- Publicar algo nuevo (se guarda en la memoria de la demo).
-- Columnas laterales: resumen de mi perfil y confianza · mi jornada de La Temporada.
+**Qué la diferencia de un feed de red social:**
+
+| Idea | Cómo se ve en la demo | Por qué |
+|---|---|---|
+| **Cada publicación tiene tipo y acción propia** | Necesidad → *Proponerme* · Oferta → *Me interesa* / *Recomendar* · Análisis → *Guardar* · Pregunta → *Responder* · Evento → *Apuntarme* · Movimiento → *Ver su trayectoria* | Cada publicación lleva a hacer algo útil, no solo a reaccionar |
+| **«Útil» en vez de «me gusta»** | Botón con estrella y contador | Se premia lo que ayuda a trabajar; da reputación al autor (Bloque 3) |
+| **Orden por relevancia para tu rol** | Selector «Relevantes para mí / Más recientes / Más útiles» | Lo primero que ve un analista no es lo mismo que ve un director deportivo |
+| **«¿Por qué lo veo?»** | Desplegable en cada publicación con los motivos | Transparencia: el usuario entiende y confía en el orden |
+| **Confianza conectada** | Necesidades y ofertas indican el nivel que piden y si lo cumples, con enlace a «Mejorar mi confianza» | Une la Mesa con la Trayectoria verificada (Bloque 1) |
+| **Habla el club, firma la persona** | Las necesidades y ofertas salen con el escudo del club y «Publicado por…» | Un club verificado da garantía de que la oferta es real |
+
+**Orden por relevancia (puntos):**
+
+| Motivo | Puntos |
+|---|---|
+| La publicación interesa a tu rol | +3 |
+| Es reciente | de +2 (hoy) a 0 (pierde 0,4 por día) |
+| La han marcado como útil | +1 por cada 15, máximo +2 |
+| Pide un nivel de confianza que ya cumples | +1 |
+| Coincidiste con quien la publica | +0,5 |
+
+El **rol pesa más** que la popularidad a propósito: es una herramienta de trabajo, no un concurso de visibilidad.
+
+**Qué se puede hacer en la demo:** publicar (análisis, pregunta o movimiento; las necesidades y ofertas solo las publican clubes), marcar como útil, guardar, responder preguntas, apuntarse a eventos, proponerse a necesidades (solo si se cumple el nivel de confianza), filtrar por tipo, ver guardados y mis publicaciones.
+
+**Columnas laterales:** a la izquierda, mi perfil con su confianza y el siguiente paso para subirla, y atajos (guardados, publicaciones, candidaturas, eventos). A la derecha, mi Temporada (nivel, puntos y reto de la jornada), las oportunidades de mi rol con su requisito y las personas a las que puedo avalar.
+
+**Recorrido de la demo:** Álex intenta proponerse a la necesidad de analista del CD Meseta Central → la Mesa le dice que pide confianza media y él tiene básica → va a su perfil, consigue un aval → vuelve y ya puede proponerse.
 
 ### Bloque 3 · La Temporada
 
