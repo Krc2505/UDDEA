@@ -1,71 +1,165 @@
 /* ==========================================================
-   base.css — Reglas globales
-   Paleta: verde campo #0B3D2E, verde #1E7A4F, lima #B6F23A, ámbar #F2A93B.
+   base.css — Fundamentos del sistema de diseño
+   1. Variables (colores, tipografía, espacios, radios, sombras)
+   2. Reset
+   3. Estilos globales (body, enlaces, títulos, foco)
+   4. Accesibilidad
+   Regla del equipo: en el resto del CSS NUNCA se escriben
+   colores sueltos, siempre var(--...).
    ========================================================== */
 
-/* 1. VARIABLES (Paleta oficial UDDEA) */
+/* 1. VARIABLES ------------------------------------------- */
 :root {
-  /* Colores extraídos del logo oficial */
-  --color-primario: #125B65;
-  /* Verde/Azul oscuro (Texto UDDEA y curva izquierda) */
-  --color-secundario: #57897E;
-  /* Celeste apagado (Curva derecha) */
+  /* Marca (extraídos del logo de UDDEA) */
+  --marca-900: #0B3C43;
+  --marca-700: #125B65;   /* Primario: texto "UDDEA" y curva oscura */
+  --marca-500: #2E7F8A;
+  --marca-300: #81BCC0;   /* Curva clara del logo */
+  --marca-100: #E3F1F1;
+  --marca-50:  #F1F8F8;
 
-  /* Tonos derivados para interacción */
-  --color-acento: #0C4249;
-  /* Un tono más oscuro del primario para el hover de los botones */
-  --color-alerta: #F2A93B;
-  /* Mantenemos el ámbar para las insignias y avisos */
+  /* Neutros */
+  --gris-900: #1F2937;
+  --gris-700: #374151;
+  --gris-500: #5F6B7A;    /* Texto secundario (contraste AA sobre blanco) */
+  --gris-300: #D1D5DB;
+  --gris-200: #E5E7EB;
+  --gris-100: #F3F4F6;
+  --blanco:   #FFFFFF;
 
-  /* Colores estructurales */
-  --color-fondo: #F9FAFB;
-  --color-superficie: #FFFFFF;
-  --color-texto: #1F2937;
-  --color-texto-claro: #6B7280;
+  /* Significados (cada idea tiene su color) */
+  --verificado:       #1E7A4F;  /* Trayectoria verificada / avales */
+  --verificado-suave: #E6F4EC;
+  --temporada:        #F2A93B;  /* La Temporada: retos, trofeos (relleno) */
+  --temporada-texto:  #8A5A00;  /* Mismo tono, legible como texto */
+  --temporada-suave:  #FDF3E1;
+  --peligro:          #B42318;
+  --peligro-suave:    #FDECEA;
+
+  /* Tipos de publicación de la Mesa de trabajo */
+  --tipo-necesidad: #125B65;
+  --tipo-oferta:    #1E7A4F;
+  --tipo-analisis:  #5B4BB7;
+  --tipo-pregunta:  #1D6FB8;
+  --tipo-movimiento:#4B5563;
+  --tipo-evento:    #8A5A00;
+
+  /* Alias con los nombres antiguos (para no romper nada) */
+  --color-primario:    var(--marca-700);
+  --color-secundario:  var(--marca-500);
+  --color-acento:      var(--marca-900);
+  --color-alerta:      var(--temporada);
+  --color-fondo:       #F6F8F8;
+  --color-superficie:  var(--blanco);
+  --color-texto:       var(--gris-900);
+  --color-texto-claro: var(--gris-500);
+  --color-borde:       var(--gris-200);
 
   /* Tipografía */
-  --fuente-principal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fuente-principal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --texto-xs: 0.75rem;
+  --texto-s:  0.875rem;
+  --texto-m:  1rem;
+  --texto-l:  1.125rem;
+  --texto-xl: 1.5rem;
+  --texto-2xl: 2rem;
+  --texto-3xl: clamp(2rem, 4vw + 1rem, 3.25rem);
+
+  /* Espacios (escala de 4 px) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+
+  /* Radios */
+  --r-s: 6px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-pildora: 999px;
+
+  /* Sombras */
+  --sombra-s: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sombra-m: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --sombra-l: 0 12px 32px rgba(16, 24, 40, 0.14);
+
+  /* Medidas */
+  --ancho-max: 1200px;
+  --alto-cabecera: 68px;
 }
 
-/* 2. RESET BÁSICO */
+/* 2. RESET ----------------------------------------------- */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* 3. ESTILOS GLOBALES DEL BODY */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--fuente-principal);
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  line-height: 1.6;
-  /* Mejora la legibilidad de los párrafos */
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-/* 4. ENLACES Y TEXTOS */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* 3. ESTILOS GLOBALES ------------------------------------ */
+body {
+  margin: 0;
+  font-family: var(--fuente-principal);
+  font-size: var(--texto-m);
+  line-height: 1.6;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
 a {
-  color: var(--color-secundario);
+  color: var(--marca-700);
   text-decoration: none;
-  transition: color 0.2s ease-in-out;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--color-primario);
+  color: var(--marca-900);
+  text-decoration: underline;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  color: var(--color-primario);
+  margin-top: 0;
+  color: var(--gris-900);
   line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--texto-2xl); }
+h2 { font-size: var(--texto-xl); }
+h3 { font-size: var(--texto-l); }
+
+p {
   margin-top: 0;
 }
 
-/* Ayudas de accesibilidad (del código original) */
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--marca-300);
+  outline-offset: 2px;
+  border-radius: var(--r-s);
+}
+
+/* 4. ACCESIBILIDAD --------------------------------------- */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -81,28 +175,23 @@ h4 {
 .skip-link {
   position: absolute;
   left: -9999px;
+  z-index: 100;
+  padding: var(--e-2) var(--e-4);
+  background: var(--marca-700);
+  color: var(--blanco);
+  border-radius: var(--r-s);
 }
 
 .skip-link:focus {
-  left: 8px;
-  top: 8px;
+  left: var(--e-2);
+  top: var(--e-2);
 }
 
-/*5 Diseño del Logo Híbrido (Imagen + Texto) */
-.logo-hibrido {
-  display: flex;
-  align-items: center;
-  /* Alinea el símbolo y el texto en el centro vertical */
-  gap: 12px;
-  /* Espacio entre el dibujo y el texto */
-  text-decoration: none;
-}
-
-.logo-texto {
-  font-size: 1.8rem;
-  font-weight: 800;
-  /* Texto bien grueso */
-  color: var(--color-primario);
-  letter-spacing: -0.5px;
-  line-height: 1;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
