@@ -230,7 +230,7 @@ const DATOS = {
       resumen: "Analista de datos. Modelos de valoración de jugadores para la secretaría técnica.",
       competencias: ["Datos de eventos", "Modelos de valoración", "Visualización"],
       idiomas: ["Español", "Inglés (C1)"],
-      disponible: false,
+      disponible: true,
       mentor: true,
       trayectoria: [
         { club: "c1", cargo: "Analista de datos", desde: 2019, hasta: null, avales: ["p1", "p3"], club_confirma: true },
@@ -351,6 +351,9 @@ const DATOS = {
   temporada: {
     nombre: "Temporada 2026/27",
     jornada_actual: 15,
+    total_jornadas: 38,
+    puntos_previos: 40,   // puntos que el usuario trae de jornadas anteriores
+    racha_previa: 3,      // jornadas seguidas completando algún reto antes de esta
     ventanas: [
       { nombre: "Mercado de invierno", inicio: "2027-01-02", fin: "2027-02-02" },
       { nombre: "Mercado de verano", inicio: "2027-07-01", fin: "2027-09-01" },
@@ -364,17 +367,17 @@ const DATOS = {
     ],
     retos: [
       // Pretemporada: poner el perfil a punto
-      { id: "r1", fase: "pretemporada", titulo: "Completa tu ficha", descripcion: "Resumen, competencias e idiomas: lo primero que mira un club.", accion: "completar_ficha", puntos: 50 },
+      { id: "r1", fase: "pretemporada", titulo: "Completa tu ficha", descripcion: "Resumen, 3 competencias e idiomas: lo primero que mira un club.", accion: "completar_ficha", puntos: 50 },
       { id: "r2", fase: "pretemporada", titulo: "Define tu objetivo de carrera", descripcion: "Los retos de cada jornada se adaptan a tu objetivo.", accion: "definir_objetivo", puntos: 30 },
-      { id: "r3", fase: "pretemporada", titulo: "Consigue tu primer aval", descripcion: "Pide a alguien con quien trabajaste que confirme una etapa.", accion: "pedir_aval", puntos: 80, insignia: "Trayectoria avalada" },
+      { id: "r3", fase: "pretemporada", titulo: "Avala tu etapa actual", descripcion: "Pide a alguien de tu club actual que confirme lo que haces ahora.", accion: "pedir_aval", puntos: 80, insignia: "Trayectoria avalada", desbloquea: "rec3" },
       // Jornada: una por semana
-      { id: "r4", fase: "jornada", titulo: "Responde una pregunta de tu especialidad", descripcion: "Tu respuesta suma reputación si otros la marcan como útil.", accion: "responder", puntos: 40 },
+      { id: "r4", fase: "jornada", titulo: "Responde una pregunta de tu especialidad", descripcion: "Tu respuesta suma reputación si otros la marcan como útil.", accion: "responder", puntos: 40, desbloquea: "rec1" },
       { id: "r5", fase: "jornada", titulo: "Comparte un análisis o informe", descripcion: "Publica un trabajo tuyo en la Mesa de trabajo.", accion: "publicar_analisis", puntos: 60, desbloquea: "rec2", roles: ["Análisis de rendimiento", "Scouting"] },
       { id: "r6", fase: "jornada", titulo: "Avala a un excompañero", descripcion: "La confianza funciona en las dos direcciones.", accion: "avalar", puntos: 30 },
       { id: "r7", fase: "jornada", titulo: "Marca 3 publicaciones como útiles", descripcion: "Ayuda a que lo mejor llegue a más gente.", accion: "marcar_util", meta: 3, puntos: 15 },
       // Mercado: solo con la ventana abierta
       { id: "r8", fase: "mercado", titulo: "Actívate como disponible", descripcion: "Entra en la Convocatoria que ven los clubes durante el mercado.", accion: "disponible", puntos: 40, insignia: "En el mercado" },
-      { id: "r9", fase: "mercado", titulo: "Proponte a una necesidad de club", descripcion: "Postúlate a una necesidad real que encaje con tu perfil.", accion: "proponerse", puntos: 70 },
+      { id: "r9", fase: "mercado", titulo: "Proponte a una necesidad de club", descripcion: "Postúlate a una necesidad real que encaje con tu perfil.", accion: "proponerse", puntos: 70, desbloquea: "rec4" },
     ],
     // Recursos que se desbloquean con retos
     recursos: [

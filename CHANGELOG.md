@@ -5,8 +5,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). C
 ## [Sin publicar]
 
 ### Pendiente
-- Bloque 3: La Temporada.
 - Bloque 4: Oportunidades.
+
+## [0.6.0] · Bloque 3: La Temporada
+
+### Añadido
+- `js/temporada.js`: retos que se cumplen solos al hacer la acción real, puntos calculados, niveles, racha, insignias, recursos desbloqueables, Convocatoria semanal, plan hacia el objetivo de carrera y anuncio de retos cumplidos en cualquier página.
+- Página La Temporada (`temporada.html`, `js/paginas/temporada.js`, `css/temporada.css`): cabecera de nivel, calendario pretemporada · jornada · mercado, plan de 4 pasos, retos por fase con su recompensa y botón al sitio donde se cumplen, Convocatoria con sus 3 condiciones, recursos y explicación.
+- Control de demo «Simular mercado abierto».
+- El perfil muestra el nivel de La Temporada, las insignias y si estás convocado.
+
+### Cambiado
+- La Mesa de trabajo usa La Temporada real (nivel, racha, reto pendiente y «Convocado»).
+- Reto «Consigue tu primer aval» → «Avala tu etapa actual» (ya se tenía un aval de partida).
+- Los puntos ya no se guardan: se calculan a partir de los retos cumplidos. La memoria de la demo pasa a `uddea-demo-v2`.
+- Elena Prieto aparece como disponible (para poblar la Convocatoria).
 
 ## [0.5.0] · Bloque 2: Mesa de trabajo
 

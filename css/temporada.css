@@ -1,0 +1,634 @@
+/* ==========================================================
+   temporada.css — Solo para pages/temporada.html (Bloque 3)
+   1. Cabecera (nivel, puntos, racha, insignias)
+   2. Calendario de fases
+   3. Plan hacia el objetivo
+   4. Retos
+   5. Convocatoria
+   6. Recursos y "cómo funciona"
+   7. Responsive
+   ========================================================== */
+
+.temporada {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  padding-top: var(--e-6);
+}
+
+.temporada .tarjeta__titulo h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0;
+  font-size: var(--texto-l);
+}
+
+.temporada h2.tarjeta__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--e-2);
+  margin-bottom: var(--e-3);
+}
+
+.temporada .tarjeta__titulo svg,
+.temporada h2 svg {
+  width: 22px;
+  height: 22px;
+  color: var(--temporada-texto);
+}
+
+/* 1. CABECERA --------------------------------------------- */
+.temporada-cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--e-6);
+  padding: var(--e-6);
+}
+
+.temporada-cabecera h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin: var(--e-1) 0 var(--e-2);
+  color: var(--blanco);
+  font-size: var(--texto-3xl);
+}
+
+.temporada-cabecera h1 svg {
+  width: 44px;
+  height: 44px;
+  color: var(--temporada);
+}
+
+.temporada-cabecera__puntos {
+  margin-bottom: var(--e-3);
+  color: var(--marca-100);
+}
+
+.temporada-cabecera__puntos strong {
+  color: var(--blanco);
+}
+
+.niveles-temporada {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: var(--e-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.niveles-temporada li {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-s);
+  color: var(--marca-300);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.niveles-temporada small {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.niveles-temporada li.alcanzado {
+  background: rgba(242, 169, 59, 0.2);
+  color: var(--temporada);
+}
+
+.niveles-temporada li.actual {
+  background: var(--temporada);
+  color: var(--gris-900);
+}
+
+.temporada-cabecera__datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  margin: 0;
+  padding-left: var(--e-5);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.temporada-cabecera__datos dt {
+  color: var(--marca-300);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.temporada-cabecera__datos dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: var(--e-1) 0 0;
+  color: var(--blanco);
+  font-size: var(--texto-l);
+  font-weight: 700;
+}
+
+.temporada-cabecera__datos dd svg {
+  width: 20px;
+  height: 20px;
+  color: var(--temporada);
+}
+
+.temporada-cabecera__insignias dd {
+  font-size: var(--texto-s);
+  font-weight: 400;
+  color: var(--marca-100);
+}
+
+/* 2. CALENDARIO ------------------------------------------- */
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-4);
+}
+
+.fase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-2);
+  padding: var(--e-4) var(--e-5);
+  background: var(--blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--r-l);
+}
+
+.fase__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0;
+  font-weight: 700;
+}
+
+.fase__titulo svg {
+  width: 20px;
+  height: 20px;
+  color: var(--temporada-texto);
+}
+
+.fase__estado {
+  padding: 2px 10px;
+  background: var(--gris-100);
+  border-radius: var(--r-pildora);
+  color: var(--gris-700);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.fase__estado--vivo {
+  background: var(--temporada-suave);
+  color: var(--temporada-texto);
+}
+
+.fase--hecha {
+  border-color: #9FD3B6;
+}
+
+.fase--hecha .fase__estado {
+  background: var(--verificado-suave);
+  color: var(--verificado);
+}
+
+.fase--activa {
+  border: 2px solid var(--temporada);
+}
+
+.fase--cerrada {
+  background: var(--gris-100);
+}
+
+.fase .interruptor {
+  margin-top: var(--e-1);
+  font-size: var(--texto-xs);
+}
+
+.fase .interruptor[disabled] {
+  display: none;
+}
+
+/* 3. PLAN ------------------------------------------------- */
+.plan__objetivo {
+  margin: 0 0 var(--e-4);
+  color: var(--gris-700);
+  font-size: var(--texto-l);
+  font-style: italic;
+}
+
+.plan__pasos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.plan__pasos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--r-m);
+}
+
+.plan__pasos li div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  font-size: var(--texto-s);
+}
+
+.plan__pasos .texto-secundario {
+  font-size: var(--texto-xs);
+}
+
+.plan__pasos a {
+  font-size: var(--texto-s);
+  font-weight: 700;
+}
+
+.plan__marca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--gris-100);
+  border-radius: 50%;
+  color: var(--gris-700);
+  font-weight: 700;
+}
+
+.plan__marca svg {
+  width: 18px;
+  height: 18px;
+}
+
+.plan__pasos li.hecho {
+  background: var(--verificado-suave);
+  border-color: #9FD3B6;
+}
+
+.plan__pasos li.hecho .plan__marca {
+  background: var(--verificado);
+  color: var(--blanco);
+}
+
+/* 4. RETOS ------------------------------------------------ */
+.nota-retos {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  margin: 0 0 var(--e-4);
+  padding: var(--e-3);
+  background: var(--temporada-suave);
+  border-radius: var(--r-m);
+  color: var(--temporada-texto);
+  font-size: var(--texto-s);
+  font-weight: 600;
+}
+
+.nota-retos svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.grupo-retos + .grupo-retos {
+  margin-top: var(--e-5);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--gris-100);
+}
+
+.grupo-retos h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0;
+  font-size: var(--texto-m);
+}
+
+.grupo-retos h3 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--temporada-texto);
+}
+
+.grupo-retos > .texto-secundario {
+  margin: var(--e-1) 0 var(--e-3);
+}
+
+.lista-retos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--temporada);
+  border-radius: var(--r-m);
+}
+
+.reto h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0 0 2px;
+  font-size: var(--texto-m);
+}
+
+.reto p {
+  margin: 0 0 var(--e-2);
+}
+
+.reto__recompensas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.recompensa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: var(--temporada-suave);
+  border-radius: var(--r-pildora);
+  color: var(--temporada-texto);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.recompensa svg {
+  width: 12px;
+  height: 12px;
+}
+
+.reto__progreso {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  max-width: 320px;
+  margin-top: var(--e-2);
+}
+
+.reto__progreso .texto-secundario {
+  flex-shrink: 0;
+  font-size: var(--texto-xs);
+}
+
+.reto__hecho,
+.reto__bloqueado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--texto-s);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reto__hecho { color: var(--verificado); }
+.reto__bloqueado { color: var(--gris-500); }
+
+.reto__hecho svg,
+.reto__bloqueado svg {
+  width: 18px;
+  height: 18px;
+}
+
+.reto--hecho {
+  background: var(--verificado-suave);
+  border-left-color: var(--verificado);
+}
+
+.reto--bloqueado {
+  background: var(--gris-100);
+  border-left-color: var(--gris-300);
+}
+
+.reto--bloqueado h4,
+.reto--bloqueado p {
+  color: var(--gris-500);
+}
+
+/* 5. CONVOCATORIA ----------------------------------------- */
+.convocatoria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  border: 2px solid var(--temporada);
+}
+
+.convocatoria .antetitulo {
+  margin: 0;
+}
+
+.convocatoria h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin: 0;
+  font-size: var(--texto-l);
+}
+
+.convocatoria > p {
+  margin: 0;
+}
+
+.convocatoria__estado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.convocatoria--dentro {
+  border-color: var(--verificado);
+}
+
+.convocatoria--dentro .convocatoria__estado {
+  color: var(--verificado);
+}
+
+.convocatoria__estado svg {
+  width: 20px;
+  height: 20px;
+}
+
+.criterios,
+.convocados,
+.recursos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criterios li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--e-2);
+  color: var(--gris-500);
+  font-size: var(--texto-s);
+}
+
+.criterios li svg {
+  width: 18px;
+  height: 18px;
+}
+
+.criterios li.ok {
+  color: var(--verificado);
+  font-weight: 600;
+}
+
+.criterios a {
+  font-size: var(--texto-xs);
+  font-weight: 700;
+}
+
+.convocados li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-2);
+  padding: var(--e-2);
+  border-radius: var(--r-m);
+}
+
+.convocados li.yo {
+  background: var(--temporada-suave);
+}
+
+.convocados li div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--texto-s);
+  line-height: 1.3;
+}
+
+.convocados a strong {
+  color: var(--gris-900);
+}
+
+.convocados .texto-secundario {
+  font-size: var(--texto-xs);
+}
+
+.convocados .nivel-confianza {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* 6. RECURSOS Y "CÓMO FUNCIONA" --------------------------- */
+.recursos li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-2) 0;
+  color: var(--gris-500);
+}
+
+.recursos li > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.recursos li div {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--texto-s);
+  line-height: 1.3;
+}
+
+.recursos .texto-secundario {
+  font-size: var(--texto-xs);
+}
+
+.recursos li.desbloqueado {
+  color: var(--gris-900);
+}
+
+.recursos li.desbloqueado > svg {
+  color: var(--temporada-texto);
+}
+
+.como-funciona summary {
+  color: var(--marca-700);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.como-funciona ul {
+  margin: var(--e-3) 0 0;
+  padding-left: 1.2em;
+  color: var(--gris-700);
+  font-size: var(--texto-s);
+}
+
+/* 7. RESPONSIVE ------------------------------------------- */
+@media (max-width: 900px) {
+  .temporada-cabecera {
+    grid-template-columns: 1fr;
+  }
+
+  .temporada-cabecera__datos {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: var(--e-4) 0 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .calendario {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .temporada-cabecera {
+    padding: var(--e-5);
+  }
+
+  .niveles-temporada {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .plan__pasos {
+    grid-template-columns: 1fr;
+  }
+
+  .reto {
+    grid-template-columns: 1fr;
+  }
+}
