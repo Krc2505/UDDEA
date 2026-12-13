@@ -45,6 +45,7 @@ Todas las páginas de `pages/` tienen esta forma:
   <script src="../js/utilidades.js" defer></script>
   <script src="../js/confianza.js" defer></script>
   <script src="../js/temporada.js" defer></script>
+  <script src="../js/candidaturas.js" defer></script>
   <script src="../js/layout.js" defer></script>
   <script src="../js/paginas/LA-PAGINA.js" defer></script>   <!-- si tiene lógica -->
 </head>
@@ -89,6 +90,7 @@ Con `defer`, los scripts se ejecutan **en el orden en que aparecen** y cuando el
 | `perfil.css` | Cabecera de perfil, línea de tiempo, panel de confianza | Solo `perfil.html` |
 | `feed.css` | Publicar, filtros, publicaciones, respuestas, columnas laterales | Solo `feed.html` |
 | `temporada.css` | Cabecera de nivel, calendario de fases, plan, retos, Convocatoria, recursos | Solo `temporada.html` |
+| `oportunidades.css` | Mi situación, tarjetas, requisito y «qué te falta», seguimiento | Solo `oportunidades.html` |
 
 ### Colores: cada idea tiene el suyo
 
@@ -139,7 +141,8 @@ Puntos de corte: **1100 px** (la columna derecha de `.app-grid` baja), **900 px*
 | `confianza.js` | `Confianza.perfil(id)`, `Confianza.calcular(p)`, `Confianza.candidatos`, `Confianza.pedirAval`, `Confianza.avalar`… e `insigniaConfianza(resultado)` | Red, perfil y siguientes bloques |
 | `layout.js` | Pinta banner, cabecera y pie; menú móvil; botón «Reiniciar demo»; responde avales pendientes | Todas las páginas |
 | `paginas/perfil.js` | Perfil: cabecera, trayectoria, panel de confianza, ventana de pedir aval | `perfil.html` |
-| `candidaturas.js` | `Candidaturas.requisito(id)`, `Candidaturas.postular(id)`, `Candidaturas.enviada(id)` | Mesa de trabajo y Oportunidades |
+| `candidaturas.js` | `Candidaturas.requisito(id)`, `Candidaturas.postular(id)`, `Candidaturas.enviada(id)`, `Candidaturas.de(id)`, `Candidaturas.procesar()` (demo: el club ve el perfil a los 3 s) | Mesa, Oportunidades, La Temporada y `layout.js` |
+| `paginas/oportunidades.js` | Oportunidades: mi situación, filtros, requisito y «qué te falta», postular, seguimiento, enlaces `#op1` | `oportunidades.html` |
 | `temporada.js` | `Temporada.resumen()`, `Temporada.retos()`, `Temporada.convocatoria()`, `Temporada.plan()`, `Temporada.sincronizar()`, `Temporada.simularMercado()` | Temporada, Mesa, perfil y `layout.js` |
 | `paginas/temporada.js` | Página de La Temporada | `temporada.html` |
 | `paginas/feed.js` | Mesa de trabajo: relevancia, filtros, publicar, útil, guardar, responder, apuntarse, proponerse | `feed.html` |

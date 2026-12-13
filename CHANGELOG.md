@@ -5,7 +5,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). C
 ## [Sin publicar]
 
 ### Pendiente
-- Bloque 4: Oportunidades.
+- Extras: Mentoría, Formación y Encuentros.
+
+## [0.7.0] · Bloque 4: Oportunidades
+
+### Añadido
+- Página Oportunidades (`oportunidades.html`, `js/paginas/oportunidades.js`, `css/oportunidades.css`): necesidades de club, ofertas y becas.
+- «Mi situación»: confianza actual, a cuántas oportunidades se puede optar y el siguiente paso.
+- Requisito de confianza en cada tarjeta y, si no se cumple, «Qué te falta» con la acción del perfil y el reto de La Temporada que ayuda.
+- Postular en un clic con el perfil verificado y seguimiento (Enviada → Vista por el club → Entrevista). En la demo el club ve el perfil a los 3 segundos.
+- «Mis candidaturas», «Postular sin currículum» y «Para los clubes».
+- Filtros por texto, rol, tipo y «Solo las que cumplo»; enlaces directos `#op1` resaltados.
+- Recorrido completo de 5 minutos para la presentación en `docs/DISENO_FUNCIONAL.md`.
+
+### Cambiado
+- `candidaturas.js` se carga en todas las páginas y gestiona el estado de cada candidatura.
 
 ## [0.6.0] · Bloque 3: La Temporada
 

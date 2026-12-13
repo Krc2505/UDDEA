@@ -4,7 +4,7 @@ Prototipo de la comunidad digital de **UDDEA** para profesionales del fútbol: d
 
 Proyecto del reto **ULab UDDEA 2026-27** (Universidad Alfonso X el Sabio), asignatura **Informática 2**.
 
-> **Estado:** versión **0.6 · Bloques 0 a 3 terminados**. Portada pública, Red, perfil con trayectoria verificada, Mesa de trabajo y La Temporada funcionando. La página del Bloque 4 muestra qué contendrá. Detalle en [`CHANGELOG.md`](CHANGELOG.md).
+> **Estado:** versión **0.7 · Bloques 0 a 4 terminados**. Prototipo completo de las tres ideas (Trayectoria verificada, Mesa de trabajo y La Temporada) más Oportunidades. Mentoría, Formación y Encuentros quedan como extra. Recorrido de 5 minutos en [`docs/DISENO_FUNCIONAL.md`](docs/DISENO_FUNCIONAL.md#recorrido-completo-para-la-presentación-unos-5-minutos). Detalle en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -28,7 +28,7 @@ Las tres forman un ciclo: **participas → ganas confianza → te ven los clubes
 | 1 | Perfil con trayectoria verificada | ✅ |
 | 2 | Mesa de trabajo | ✅ |
 | 3 | La Temporada | ✅ |
-| 4 | Oportunidades | ⏳ |
+| 4 | Oportunidades | ✅ |
 | Extra | Mentoría, Formación, Encuentros | ⏳ |
 
 ✅ hecho · 🟡 en progreso · ⏳ pendiente
@@ -82,7 +82,7 @@ uddea-web/
 │   ├── feed.html              Mesa de trabajo           ✅
 │   ├── perfil.html            Perfil verificado         ✅
 │   ├── perfiles.html          Red de profesionales      ✅
-│   ├── oportunidades.html     Oportunidades             (Bloque 4)
+│   ├── oportunidades.html     Oportunidades             ✅
 │   ├── temporada.html         La Temporada              ✅
 │   ├── mentoria.html          Extra
 │   ├── formacion.html         Extra
@@ -94,6 +94,7 @@ uddea-web/
 │   ├── perfil.css             Solo para perfil.html
 │   ├── feed.css               Solo para feed.html
 │   ├── temporada.css          Solo para temporada.html
+│   ├── oportunidades.css      Solo para oportunidades.html
 │   └── portada.css            Solo para index.html
 ├── js/
 │   ├── iconos.js              Iconos SVG
@@ -108,7 +109,8 @@ uddea-web/
 │       ├── red.js             Lógica de la Red
 │       ├── perfil.js          Lógica del perfil
 │       ├── feed.js            Lógica de la Mesa de trabajo
-│       └── temporada.js       Página de La Temporada
+│       ├── temporada.js       Página de La Temporada
+│       └── oportunidades.js   Página de Oportunidades
 ├── assets/images/             Logo e imagen de portada
 ├── docs/
 │   ├── DISENO_FUNCIONAL.md    Qué hace la plataforma y plan por bloques

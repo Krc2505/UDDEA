@@ -2,7 +2,7 @@
 
 Qué hace la plataforma, para quién, con qué páginas y en qué orden se construye. Es el documento de referencia del equipo: **si una decisión cambia, se cambia aquí primero**.
 
-> Estado: **Bloques 0 a 3 terminados** (base común, trayectoria verificada, Mesa de trabajo y La Temporada). Bloque 4 pendiente.
+> Estado: **Bloques 0 a 4 terminados**: las tres ideas y las oportunidades funcionan en la demo. Quedan como extra Mentoría, Formación y Encuentros.
 
 ---
 
@@ -71,7 +71,7 @@ flowchart TD
 | Perfil | `pages/perfil.html` | Mi perfil (`perfil.html`) o el de otro (`perfil.html?id=p3`) con trayectoria verificada | 1 | ✅ |
 | Mesa de trabajo | `pages/feed.html` | Feed profesional: la pantalla de inicio de la plataforma | 2 | ✅ |
 | La Temporada | `pages/temporada.html` | Retos, nivel, Convocatoria y recursos desbloqueables | 3 | ✅ |
-| Oportunidades | `pages/oportunidades.html` | Necesidades de club, ofertas y becas | 4 | ⏳ |
+| Oportunidades | `pages/oportunidades.html` | Necesidades de club, ofertas y becas | 4 | ✅ |
 | Mentoría | `pages/mentoria.html` | Mentores y emparejamiento | Extra | ⏳ |
 | Formación | `pages/formacion.html` | Formación continua y certificación | Extra | ⏳ |
 | Encuentros | `pages/encuentros.html` | Eventos online y presenciales | Extra | ⏳ |
@@ -212,11 +212,33 @@ El **rol pesa más** que la popularidad a propósito: es una herramienta de trab
 
 **Recorrido de la demo:** Álex empieza en **Promesa (120 pts)** sin estar convocado → marca 3 útiles, responde y publica un análisis → pide el aval de su etapa actual → sube a **Titular** y gana la insignia → se activa como disponible → **entra en la Convocatoria** → simula el mercado abierto y cumple «Actívate como disponible».
 
-### Bloque 4 · Oportunidades
+### Bloque 4 · Oportunidades ✅
 
-- Listado de necesidades, ofertas y becas con filtros.
-- Nivel de confianza mínimo para postular: si no llegas, la página te dice qué te falta (y qué reto te ayuda).
-- Postular en un clic y ver mis candidaturas.
+Cierra el ciclo: **la confianza (Bloque 1) abre oportunidades**, y si no llegas, la página te dice qué hacer (Bloques 1 y 3).
+
+| Idea | Cómo se ve en la demo | Por qué |
+|---|---|---|
+| **Tres tipos** | Necesidad de club · Oferta · Beca | Las necesidades son más ágiles que una oferta formal; las becas abren la puerta a nuevos profesionales |
+| **Nivel de confianza mínimo** | Cada tarjeta dice qué nivel pide y si lo cumples | El club recibe menos candidaturas y más fiables |
+| **«Qué te falta»** | Si no llegas: la acción concreta de tu perfil y el reto de La Temporada que te ayuda | Un «no» se convierte en un plan: es lo que hace volver al usuario |
+| **Postular sin currículum** | Un clic: el club recibe tu perfil verificado | Ahorra tiempo a las dos partes |
+| **Seguimiento** | Enviada → Vista por el club → Entrevista | El usuario sabe en qué punto está |
+| **Mi situación** | Mi confianza, a cuántas puedo optar y el siguiente paso | Motivación clara para mejorar el perfil |
+
+**Filtros:** texto (puesto, club, ciudad), rol, tipo y «Solo las que cumplo». Primero salen las de tu rol y las que cierran antes.
+
+**Enlaces directos:** la Mesa de trabajo enlaza a `oportunidades.html#op1`, que se abre resaltada.
+
+**Recorrido de la demo:** Álex puede optar a 3 de 6 → intenta proponerse a la de analista del CD Meseta Central → la tarjeta le dice qué le falta → solicita la beca (sin mínimo) y el club «ve» su perfil a los 3 s → consigue el aval → ya puede proponerse → en La Temporada se completa el último paso de su plan.
+
+### Recorrido completo para la presentación (unos 5 minutos)
+
+1. **Portada** (`index.html`): problema, las tres ideas y el ciclo.
+2. **Mesa de trabajo:** Álex intenta proponerse a la necesidad de analista → le falta confianza.
+3. **Mi perfil:** confianza básica (33 %) → *Pedir aval* a Laura → **media (50 %)** → aviso «Reto cumplido» y subida a **Titular**.
+4. **Oportunidades:** ahora cumple → *Proponerme* → el club ve su perfil.
+5. **La Temporada:** marca 3 útiles y responde en la Mesa → se activa como disponible → **entra en la Convocatoria**; con «Simular mercado abierto» se ven los retos de mercado.
+6. **Reiniciar demo** para volver a empezar.
 
 ---
 

@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarBannerDemo();
   // Si quedaron solicitudes de aval pendientes, se responden ahora (demo)
   if (typeof Confianza !== "undefined") Confianza.procesarPendientes();
+  if (typeof Candidaturas !== "undefined") Candidaturas.procesar();
   // Retos de La Temporada que se acaban de cumplir (Bloque 3)
   if (typeof Temporada !== "undefined") {
     Temporada.sincronizar();
